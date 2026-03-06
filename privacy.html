@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ms" x-data="privacyApp()" :class="{ 'dark': darkMode }" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title x-text="t.meta.title">Polisi Privasi — ONEXOX</title>
+    <meta name="description" :content="t.meta.desc">
+    <meta name="theme-color" content="#0D0D0D">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            gold: '#FFB800',
+                            'gold-light': '#FFD54F',
+                            'gold-dark': '#E6A600',
+                            dark: '#0D0D0D',
+                            darker: '#080808',
+                            accent: '#1A1A2E',
+                            light: '#F8F9FA',
+                            card: '#141422',
+                        },
+                    },
+                    fontFamily: {
+                        heading: ['Poppins', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                    },
+                },
+            },
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        [x-cloak] { display: none !important; }
+        html { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Poppins', sans-serif; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0D0D0D; }
+        ::-webkit-scrollbar-thumb { background: #FFB800; border-radius: 4px; }
+        .glass { backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+    </style>
+</head>
+
+<body class="min-h-screen transition-colors duration-500 font-body"
+      :class="darkMode ? 'bg-brand-dark text-white' : 'bg-brand-light text-gray-900'">
+
+    <!-- ============================================================ -->
+    <!-- TOP INFO BAR                                                  -->
+    <!-- ============================================================ -->
+    <div class="w-full py-2 px-4 text-xs sm:text-sm transition-colors duration-500"
+         :class="darkMode ? 'bg-black/80 text-gray-300' : 'bg-gray-900 text-gray-200'">
+        <div class="max-w-7xl mx-auto flex items-center justify-between flex-wrap gap-2">
+            <div class="flex items-center gap-4 flex-wrap">
+                <a href="tel:+60194130015" class="flex items-center gap-1.5 hover:text-brand-gold transition-colors">
+                    <i class="fas fa-phone-alt text-brand-gold text-[10px]"></i>
+                    <span>+6019-413 0015</span>
+                </a>
+                <a href="https://wa.me/60194130015" target="_blank" class="flex items-center gap-1.5 hover:text-brand-gold transition-colors">
+                    <i class="fab fa-whatsapp text-brand-gold"></i>
+                    <span>WhatsApp</span>
+                </a>
+            </div>
+            <div class="flex items-center gap-3">
+                <button @click="toggleLang()" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-gray-600 hover:border-brand-gold transition-all text-xs">
+                    <span x-show="lang === 'ms'">🇲🇾 BM</span>
+                    <span x-show="lang === 'en'">🇬🇧 EN</span>
+                    <i class="fas fa-exchange-alt text-brand-gold text-[9px]"></i>
+                </button>
+                <button @click="toggleDark()" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-gray-600 hover:border-brand-gold transition-all text-xs">
+                    <i x-show="darkMode" class="fas fa-sun text-brand-gold"></i>
+                    <i x-show="!darkMode" class="fas fa-moon text-brand-gold"></i>
+                    <span x-text="darkMode ? 'Light' : 'Dark'"></span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- NAVIGATION                                                    -->
+    <!-- ============================================================ -->
+    <nav class="sticky top-0 z-50 w-full transition-all duration-500 glass"
+         :class="darkMode ? 'bg-brand-dark/90 border-b border-gray-800' : 'bg-white/90 shadow-lg border-b border-gray-200'">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <a href="index.html" class="flex items-center gap-2">
+                    <div class="w-10 h-10 rounded-xl bg-brand-gold flex items-center justify-center">
+                        <span class="text-brand-dark font-heading font-black text-lg">O</span>
+                    </div>
+                    <div>
+                        <span class="font-heading font-bold text-xl tracking-tight"
+                              :class="darkMode ? 'text-white' : 'text-gray-900'">ONE</span><span class="font-heading font-bold text-xl text-brand-gold">XOX</span>
+                    </div>
+                </a>
+                <div class="flex items-center gap-3">
+                    <a href="index.html"
+                       class="inline-flex items-center gap-2 px-4 py-2 bg-brand-gold text-brand-dark rounded-full text-sm font-semibold hover:bg-brand-gold-light transition-all">
+                        <i class="fas fa-arrow-left"></i>
+                        <span x-text="t.backBtn">Kembali ke Utama</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================================ -->
+    <!-- PRIVACY POLICY CONTENT                                        -->
+    <!-- ============================================================ -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+        <!-- Header -->
+        <div class="text-center mb-16">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-gold/10 border border-brand-gold/30 mb-4">
+                <i class="fas fa-shield-halved text-brand-gold text-xs"></i>
+                <span class="text-brand-gold text-xs font-semibold uppercase tracking-wider" x-text="t.label">Polisi Privasi</span>
+            </div>
+            <h1 class="font-heading font-bold text-4xl sm:text-5xl mb-4"
+                :class="darkMode ? 'text-white' : 'text-gray-900'"
+                x-text="t.heading"></h1>
+            <p class="text-sm" :class="darkMode ? 'text-gray-500' : 'text-gray-400'"
+               x-text="t.lastUpdated"></p>
+        </div>
+
+        <!-- Sections -->
+        <div class="space-y-12">
+            <template x-for="(section, i) in t.sections" :key="i">
+                <div class="p-8 rounded-2xl border transition-colors"
+                     :class="darkMode ? 'bg-brand-card border-gray-800' : 'bg-white border-gray-200 shadow-sm'">
+                    <div class="flex items-start gap-4 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-brand-gold/10 flex items-center justify-center flex-shrink-0 mt-1">
+                            <span class="text-brand-gold font-heading font-bold" x-text="i + 1"></span>
+                        </div>
+                        <h2 class="font-heading font-bold text-xl sm:text-2xl"
+                            :class="darkMode ? 'text-white' : 'text-gray-900'"
+                            x-text="section.title"></h2>
+                    </div>
+                    <div class="ml-14">
+                        <template x-for="(para, j) in section.content" :key="j">
+                            <p class="text-sm leading-relaxed mb-3"
+                               :class="darkMode ? 'text-gray-400' : 'text-gray-600'"
+                               x-text="para"></p>
+                        </template>
+                    </div>
+                </div>
+            </template>
+        </div>
+
+        <!-- Contact for Privacy -->
+        <div class="mt-16 p-8 rounded-2xl bg-brand-gold text-brand-dark text-center">
+            <h3 class="font-heading font-bold text-2xl mb-4" x-text="t.contactTitle"></h3>
+            <p class="mb-6 text-brand-dark/80" x-text="t.contactDesc"></p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="https://wa.me/60194130015" target="_blank"
+                   class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-brand-dark text-brand-gold rounded-full font-semibold hover:bg-brand-darker transition-all">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>WhatsApp: +6019-413 0015</span>
+                </a>
+                <a href="mailto:privacy@onexox.com" 
+                   class="inline-flex items-center justify-center gap-2 px-6 py-3 border-2 border-brand-dark text-brand-dark rounded-full font-semibold hover:bg-brand-dark hover:text-brand-gold transition-all">
+                    <i class="fas fa-envelope"></i>
+                    <span>Zaimi Roslan</span>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- ============================================================ -->
+    <!-- FOOTER                                                        -->
+    <!-- ============================================================ -->
+    <footer class="pt-12 pb-8 transition-colors duration-500"
+            :class="darkMode ? 'bg-black text-gray-400' : 'bg-gray-900 text-gray-400'">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-8">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-lg bg-brand-gold flex items-center justify-center">
+                        <span class="text-brand-dark font-heading font-black text-sm">O</span>
+                    </div>
+                    <span class="font-heading font-bold text-lg text-white">ONE<span class="text-brand-gold">XOX</span></span>
+                </div>
+                <div class="flex items-center gap-4 text-sm">
+                    <a href="index.html" class="hover:text-brand-gold transition-colors" x-text="t.backBtn">Kembali</a>
+                    <span class="text-gray-600">|</span>
+                    <a href="https://aduan.cfm.my/" target="_blank" class="hover:text-brand-gold transition-colors">CFM</a>
+                    <span class="text-gray-600">|</span>
+                    <a href="https://onexox.my/privacyStatement/details" target="_blank" class="hover:text-brand-gold transition-colors" x-text="t.officialPrivacy">Privasi Rasmi ONEXOX</a>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-6">
+                <p class="text-xs text-gray-600 text-center" x-text="t.disclaimer"></p>
+                <p class="text-xs text-gray-600 text-center mt-2">
+                    © 2026 ONE XOX Sdn Bhd (Co. No. 1072886-D). 
+                    <span x-text="t.rights">Hakcipta Terpelihara.</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/60194130015" target="_blank"
+       class="fixed bottom-6 right-6 z-50 w-14 h-14 bg-green-500 text-white rounded-full flex items-center justify-center shadow-2xl hover:bg-green-600 transition-all hover:scale-110"
+       style="animation: waPulse 2s infinite;">
+        <i class="fab fa-whatsapp text-2xl"></i>
+    </a>
+    <style>
+        @keyframes waPulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+    </style>
+
+    <!-- ============================================================ -->
+    <!-- ALPINE.JS DATA                                                -->
+    <!-- ============================================================ -->
+    <script>
+        function privacyApp() {
+            const translations = {
+                ms: {
+                    meta: {
+                        title: 'Polisi Privasi — ONEXOX | Zaimi Roslan',
+                        desc: 'Polisi Privasi laman web promosi ONEXOX oleh Pengedar Sah Zaimi Roslan.',
+                    },
+                    label: 'POLISI PRIVASI',
+                    heading: 'Polisi Privasi',
+                    lastUpdated: 'Kemaskini Terakhir: Mac 2026',
+                    backBtn: 'Kembali ke Utama',
+                    officialPrivacy: 'Privasi Rasmi ONEXOX',
+                    disclaimer: 'Ini bukan laman web rasmi ONEXOX. Laman web ini adalah inisiatif Pengedar Sah ONEXOX untuk mempromosikan produk simkad ONEXOX secara online.',
+                    rights: 'Hakcipta Terpelihara.',
+                    contactTitle: 'Pertanyaan Mengenai Privasi',
+                    contactDesc: 'Sekiranya anda mempunyai sebarang pertanyaan atau kebimbangan mengenai polisi privasi ini, sila hubungi kami.',
+                    sections: [
+                        {
+                            title: 'Pengenalan',
+                            content: [
+                                'Laman web ini dikendalikan oleh Zaimi Roslan, seorang Pengedar Sah ONEXOX, bagi tujuan mempromosikan produk dan perkhidmatan simkad ONEXOX. Kami komited untuk melindungi privasi anda dan memastikan maklumat peribadi anda dikendalikan dengan selamat.',
+                                'Polisi Privasi ini menerangkan bagaimana kami mengumpul, menggunakan, dan melindungi maklumat peribadi anda apabila anda melayari laman web ini.',
+                                'Laman web ini bukan laman web rasmi ONEXOX atau XOX Berhad. Untuk polisi privasi rasmi, sila layari onexox.my.',
+                            ],
+                        },
+                        {
+                            title: 'Pengumpulan Maklumat',
+                            content: [
+                                'Kami mungkin mengumpul maklumat berikut apabila anda menggunakan laman web ini:',
+                                '• Nama dan nombor telefon — apabila anda mengisi borang pertanyaan atau menghubungi kami melalui WhatsApp.',
+                                '• Maklumat pelan yang diminati — apabila anda memilih pelan melalui borang hubungi kami.',
+                                '• Data penggunaan laman web — termasuk alamat IP, jenis pelayar, halaman yang dilawati, dan masa lawatan (melalui cookies dan analitik).',
+                                'Kami TIDAK mengumpul maklumat kewangan, nombor kad pengenalan, atau data sensitif lain melalui laman web ini.',
+                            ],
+                        },
+                        {
+                            title: 'Penggunaan Maklumat',
+                            content: [
+                                'Maklumat yang dikumpul digunakan untuk tujuan berikut:',
+                                '• Memproses pertanyaan dan memberikan maklumat tentang produk ONEXOX.',
+                                '• Membantu anda dalam proses pendaftaran simkad ONEXOX.',
+                                '• Menghubungi anda mengenai pelan, promosi, atau kemaskini yang berkaitan.',
+                                '• Mempertingkatkan pengalaman pengguna laman web ini.',
+                                'Kami tidak akan menjual, menyewakan, atau mendedahkan maklumat peribadi anda kepada pihak ketiga tanpa persetujuan anda, kecuali seperti yang dikehendaki oleh undang-undang.',
+                            ],
+                        },
+                        {
+                            title: 'Perlindungan Data',
+                            content: [
+                                'Kami mengambil langkah-langkah munasabah untuk melindungi maklumat peribadi anda daripada akses yang tidak dibenarkan, pengubahsuaian, pendedahan, atau pemusnahan.',
+                                'Namun begitu, sila ambil perhatian bahawa tiada kaedah penghantaran melalui internet atau kaedah penyimpanan elektronik yang 100% selamat. Kami tidak dapat menjamin keselamatan mutlak maklumat anda.',
+                                'Kami menggalakkan anda untuk tidak berkongsi maklumat sensitif melalui platform yang tidak selamat.',
+                            ],
+                        },
+                        {
+                            title: 'Pautan ke Laman Web Pihak Ketiga',
+                            content: [
+                                'Laman web ini mengandungi pautan ke laman web luar termasuk:',
+                                '• onexox.my — Laman web rasmi ONEXOX',
+                                '• store.onexoxplan.com — Kedai dalam talian ONEXOX',
+                                '• xoxplan.com — Aplikasi XOX 5G',
+                                '• wa.me — Perkhidmatan WhatsApp',
+                                '• celcomdigi.com — Semakan liputan rangkaian',
+                                'Kami tidak bertanggungjawab terhadap amalan privasi atau kandungan laman web pihak ketiga ini. Kami menggalakkan anda membaca polisi privasi masing-masing.',
+                            ],
+                        },
+                        {
+                            title: 'Dasar Kuki (Cookies)',
+                            content: [
+                                'Laman web ini mungkin menggunakan kuki untuk meningkatkan pengalaman anda. Kuki adalah fail kecil yang disimpan pada peranti anda yang membantu kami:',
+                                '• Mengingati pilihan bahasa anda (Bahasa Melayu / English).',
+                                '• Mengingati pilihan tema anda (Mod Gelap / Mod Cerah).',
+                                '• Menganalisis trafik laman web melalui perkhidmatan analitik.',
+                                'Anda boleh menolak kuki melalui tetapan pelayar anda, tetapi ini mungkin menjejaskan fungsi tertentu laman web.',
+                            ],
+                        },
+                        {
+                            title: 'Akta Perlindungan Data Peribadi 2010 (PDPA)',
+                            content: [
+                                'Kami mematuhi Akta Perlindungan Data Peribadi 2010 (PDPA) Malaysia dalam pengendalian maklumat peribadi anda.',
+                                'Di bawah PDPA, anda berhak untuk:',
+                                '• Mengakses maklumat peribadi anda yang kami simpan.',
+                                '• Meminta pembetulan kepada maklumat peribadi yang tidak tepat.',
+                                '• Menarik balik persetujuan anda untuk pemprosesan maklumat peribadi pada bila-bila masa.',
+                                'Untuk sebarang permintaan berkaitan PDPA, sila hubungi kami melalui maklumat hubungi di bawah.',
+                            ],
+                        },
+                        {
+                            title: 'Hak Anda',
+                            content: [
+                                'Anda berhak untuk:',
+                                '• Meminta salinan maklumat peribadi anda yang kami simpan.',
+                                '• Meminta kami memadam maklumat peribadi anda.',
+                                '• Menolak untuk menerima komunikasi pemasaran daripada kami.',
+                                '• Membuat aduan kepada Jabatan Perlindungan Data Peribadi Malaysia sekiranya anda percaya hak anda telah dicabuli.',
+                                'Sila hubungi kami untuk melaksanakan hak-hak anda.',
+                            ],
+                        },
+                        {
+                            title: 'Perubahan Polisi Privasi',
+                            content: [
+                                'Kami berhak untuk mengemaskini polisi privasi ini pada bila-bila masa. Sebarang perubahan akan dipaparkan di halaman ini bersama tarikh kemaskini terakhir.',
+                                'Kami menggalakkan anda untuk menyemak polisi ini secara berkala bagi mengetahui sebarang perubahan.',
+                                'Kemaskini Terakhir: Mac 2026.',
+                            ],
+                        },
+                    ],
+                },
+                en: {
+                    meta: {
+                        title: 'Privacy Policy — ONEXOX | Zaimi Roslan',
+                        desc: 'Privacy Policy for the ONEXOX promotional website by Authorised Dealer Zaimi Roslan.',
+                    },
+                    label: 'PRIVACY POLICY',
+                    heading: 'Privacy Policy',
+                    lastUpdated: 'Last Updated: March 2026',
+                    backBtn: 'Back to Home',
+                    officialPrivacy: 'Official ONEXOX Privacy',
+                    disclaimer: 'This is not an official ONEXOX website. This website is an initiative of an Authorised ONEXOX Dealer to promote ONEXOX SIM card products online.',
+                    rights: 'All Rights Reserved.',
+                    contactTitle: 'Privacy Enquiries',
+                    contactDesc: 'If you have any questions or concerns regarding this privacy policy, please contact us.',
+                    sections: [
+                        {
+                            title: 'Introduction',
+                            content: [
+                                'This website is operated by Zaimi Roslan, an Authorised ONEXOX Dealer, for the purpose of promoting ONEXOX SIM card products and services. We are committed to protecting your privacy and ensuring your personal information is handled securely.',
+                                'This Privacy Policy explains how we collect, use, and protect your personal information when you visit this website.',
+                                'This website is not an official ONEXOX or XOX Berhad website. For the official privacy policy, please visit onexox.my.',
+                            ],
+                        },
+                        {
+                            title: 'Information Collection',
+                            content: [
+                                'We may collect the following information when you use this website:',
+                                '• Name and phone number — when you fill in the inquiry form or contact us via WhatsApp.',
+                                '• Plan interest information — when you select a plan through our contact form.',
+                                '• Website usage data — including IP address, browser type, pages visited, and visit duration (through cookies and analytics).',
+                                'We DO NOT collect financial information, identity card numbers, or other sensitive data through this website.',
+                            ],
+                        },
+                        {
+                            title: 'Use of Information',
+                            content: [
+                                'The information collected is used for the following purposes:',
+                                '• Processing inquiries and providing information about ONEXOX products.',
+                                '• Assisting you in the ONEXOX SIM card registration process.',
+                                '• Contacting you regarding plans, promotions, or relevant updates.',
+                                '• Improving the user experience of this website.',
+                                'We will not sell, rent, or disclose your personal information to third parties without your consent, except as required by law.',
+                            ],
+                        },
+                        {
+                            title: 'Data Protection',
+                            content: [
+                                'We take reasonable steps to protect your personal information from unauthorised access, modification, disclosure, or destruction.',
+                                'However, please note that no method of transmission over the internet or method of electronic storage is 100% secure. We cannot guarantee absolute security of your information.',
+                                'We encourage you not to share sensitive information through unsecured platforms.',
+                            ],
+                        },
+                        {
+                            title: 'Third-Party Links',
+                            content: [
+                                'This website contains links to external websites including:',
+                                '• onexox.my — Official ONEXOX website',
+                                '• store.onexoxplan.com — ONEXOX Online Store',
+                                '• xoxplan.com — XOX 5G Application',
+                                '• wa.me — WhatsApp service',
+                                '• celcomdigi.com — Network coverage check',
+                                'We are not responsible for the privacy practices or content of these third-party websites. We encourage you to read their respective privacy policies.',
+                            ],
+                        },
+                        {
+                            title: 'Cookies Policy',
+                            content: [
+                                'This website may use cookies to enhance your experience. Cookies are small files stored on your device that help us:',
+                                '• Remember your language preference (Bahasa Melayu / English).',
+                                '• Remember your theme preference (Dark Mode / Light Mode).',
+                                '• Analyse website traffic through analytics services.',
+                                'You can refuse cookies through your browser settings, but this may affect certain website functionalities.',
+                            ],
+                        },
+                        {
+                            title: 'Personal Data Protection Act 2010 (PDPA)',
+                            content: [
+                                'We comply with the Malaysian Personal Data Protection Act 2010 (PDPA) in handling your personal information.',
+                                'Under the PDPA, you have the right to:',
+                                '• Access your personal information that we hold.',
+                                '• Request correction of inaccurate personal information.',
+                                '• Withdraw your consent for the processing of personal information at any time.',
+                                'For any PDPA-related requests, please contact us using the contact information below.',
+                            ],
+                        },
+                        {
+                            title: 'Your Rights',
+                            content: [
+                                'You have the right to:',
+                                '• Request a copy of your personal information that we hold.',
+                                '• Request that we delete your personal information.',
+                                '• Opt out of receiving marketing communications from us.',
+                                '• Lodge a complaint with the Department of Personal Data Protection Malaysia if you believe your rights have been violated.',
+                                'Please contact us to exercise your rights.',
+                            ],
+                        },
+                        {
+                            title: 'Changes to Privacy Policy',
+                            content: [
+                                'We reserve the right to update this privacy policy at any time. Any changes will be displayed on this page along with the last updated date.',
+                                'We encourage you to review this policy periodically to stay informed of any changes.',
+                                'Last Updated: March 2026.',
+                            ],
+                        },
+                    ],
+                },
+            };
+
+            return {
+                darkMode: localStorage.getItem('darkMode') !== null ? JSON.parse(localStorage.getItem('darkMode')) : true,
+                lang: localStorage.getItem('lang') || 'ms',
+
+                get t() {
+                    return translations[this.lang];
+                },
+
+                toggleDark() {
+                    this.darkMode = !this.darkMode;
+                    localStorage.setItem('darkMode', this.darkMode);
+                },
+
+                toggleLang() {
+                    this.lang = this.lang === 'ms' ? 'en' : 'ms';
+                    localStorage.setItem('lang', this.lang);
+                    document.documentElement.lang = this.lang === 'ms' ? 'ms' : 'en';
+                },
+            }
+        }
+    </script>
+</body>
+</html>

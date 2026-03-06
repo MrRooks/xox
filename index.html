@@ -1,0 +1,2213 @@
+<!DOCTYPE html>
+<html lang="ms" x-data="app()" :class="{ 'dark': darkMode }" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <!-- Prevent dark/light mode flash -->
+    <script>
+        if (localStorage.getItem('darkMode') === 'false') {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title x-text="t.meta.title">ONEXOX — Simkad Pilihan Bijak | Pelan Prepaid & Postpaid</title>
+    <meta name="description" :content="t.meta.desc">
+    <meta name="theme-color" content="#0D0D0D">
+    <meta name="author" content="Zaimi Roslan — Pengedar Sah ONEXOX">
+
+    <!-- Open Graph -->
+    <meta property="og:title" :content="t.meta.title">
+    <meta property="og:description" :content="t.meta.desc">
+    <meta property="og:type" content="website">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23FFB800'/%3E%3Ctext x='50' y='68' text-anchor='middle' font-family='Poppins,sans-serif' font-weight='900' font-size='48' fill='%230D0D0D'%3EO%3C/text%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23FFB800'/%3E%3Ctext x='50' y='68' text-anchor='middle' font-family='Poppins,sans-serif' font-weight='900' font-size='48' fill='%230D0D0D'%3EO%3C/text%3E%3C/svg%3E">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            gold: '#FFB800',
+                            'gold-light': '#FFD54F',
+                            'gold-dark': '#E6A600',
+                            dark: '#0D0D0D',
+                            darker: '#080808',
+                            accent: '#1A1A2E',
+                            light: '#F8F9FA',
+                            'light-alt': '#EAECEF',
+                            card: '#141422',
+                            'card-light': '#FFFFFF',
+                        },
+                    },
+                    fontFamily: {
+                        heading: ['Poppins', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'fade-in-up': 'fadeInUp 0.6s ease-out forwards',
+                        'slide-in-right': 'slideInRight 0.4s ease-out forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        slideInRight: {
+                            '0%': { opacity: '0', transform: 'translateX(-20px)' },
+                            '100%': { opacity: '1', transform: 'translateX(0)' },
+                        },
+                    },
+                },
+            },
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Alpine.js Intersect Plugin (for animated counters) -->
+    <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/intersect@3.14.8/dist/cdn.min.js"></script>
+
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        [x-cloak] { display: none !important; }
+        html { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Poppins', sans-serif; }
+
+        /* Prevent horizontal overflow on mobile */
+        body { overflow-x: hidden; }
+
+        /* Consistent section headings responsive sizing */
+        @media (max-width: 639px) {
+            .font-heading.text-3xl { font-size: 1.5rem; }
+        }
+
+        /* Custom scrollbar — light mode */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #EAECEF; }
+        ::-webkit-scrollbar-thumb { background: #E6A600; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #FFB800; }
+        /* Custom scrollbar — dark mode */
+        .dark ::-webkit-scrollbar-track { background: #0D0D0D; }
+        .dark ::-webkit-scrollbar-thumb { background: #FFB800; }
+        .dark ::-webkit-scrollbar-thumb:hover { background: #FFD54F; }
+
+        /* Glass morphism */
+        .glass { backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+
+        /* Gradient text — light mode */
+        .gradient-text {
+            background: linear-gradient(135deg, #E6A600 0%, #FFB800 50%, #E6A600 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        /* Gradient text — dark mode (brighter) */
+        .dark .gradient-text {
+            background: linear-gradient(135deg, #FFB800 0%, #FFD54F 50%, #FFB800 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* WhatsApp pulse */
+        .wa-pulse {
+            animation: waPulse 2s infinite;
+        }
+        @keyframes waPulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        /* Plan card shine effect */
+        .card-shine {
+            position: relative;
+            overflow: hidden;
+        }
+        .card-shine::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 184, 0, 0.06), transparent);
+            transform: rotate(45deg);
+            transition: all 0.6s;
+        }
+        .dark .card-shine::before {
+            background: linear-gradient(45deg, transparent, rgba(255, 184, 0, 0.03), transparent);
+        }
+        .card-shine:hover::before {
+            left: 100%;
+        }
+
+        /* Counter animation */
+        .counter-animate {
+            transition: all 0.5s ease-out;
+        }
+
+        /* Mesh gradient background — light mode */
+        .mesh-bg {
+            background: 
+                radial-gradient(at 20% 20%, rgba(255, 184, 0, 0.10) 0px, transparent 50%),
+                radial-gradient(at 80% 80%, rgba(255, 184, 0, 0.07) 0px, transparent 50%);
+        }
+        /* Mesh gradient background — dark mode */
+        .dark .mesh-bg {
+            background: 
+                radial-gradient(at 20% 20%, rgba(255, 184, 0, 0.08) 0px, transparent 50%),
+                radial-gradient(at 80% 80%, rgba(255, 184, 0, 0.05) 0px, transparent 50%),
+                radial-gradient(at 50% 50%, rgba(26, 26, 46, 0.5) 0px, transparent 70%);
+        }
+
+        /* Network pattern — light mode (slightly more visible) */
+        .network-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23E6A600' fill-opacity='0.07'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .dark .network-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23FFB800' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        /* Smooth section transitions */
+        .section-fade {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .section-fade.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Scroll progress bar */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #E6A600, #FFB800, #FFD54F);
+            z-index: 9999;
+            transition: width 0.05s linear;
+            pointer-events: none;
+        }
+
+        /* PDPA consent banner */
+        .pdpa-banner {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        /* Sticky mobile CTA */
+        @media (max-width: 639px) {
+            .mobile-cta-bar {
+                padding-bottom: env(safe-area-inset-bottom, 0px);
+            }
+        }
+    </style>
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "ONEXOX — Zaimi Roslan (Pengedar Sah)",
+        "telephone": "+60194130015",
+        "url": "https://wa.me/60194130015",
+        "description": "Pengedar Sah ONEXOX — Simkad Prepaid & Postpaid dengan data besar dan panggilan tanpa had."
+    }
+    </script>
+</head>
+
+<body class="transition-colors duration-500 font-body"
+      :class="darkMode ? 'bg-brand-dark text-white' : 'bg-brand-light text-gray-900'">
+
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress" style="width: 0%"></div>
+
+    <!-- ============================================================ -->
+    <!-- TOP INFO BAR (Charitize Style)                                -->
+    <!-- ============================================================ -->
+    <div class="w-full py-2 px-4 text-xs sm:text-sm transition-colors duration-500"
+         :class="darkMode ? 'bg-black/80 text-gray-300' : 'bg-gray-900 text-gray-200'">
+        <div class="max-w-7xl mx-auto flex items-center justify-between flex-wrap gap-2">
+            <!-- Left: Contact Info -->
+            <div class="flex items-center gap-4 flex-wrap">
+                <a href="tel:+60194130015" class="flex items-center gap-1.5 hover:text-brand-gold transition-colors">
+                    <i class="fas fa-phone-alt text-brand-gold text-[10px]"></i>
+                    <span>+6019-413 0015</span>
+                </a>
+                <a href="https://wa.me/60194130015" target="_blank" class="flex items-center gap-1.5 hover:text-brand-gold transition-colors">
+                    <i class="fab fa-whatsapp text-brand-gold"></i>
+                    <span>WhatsApp</span>
+                </a>
+            </div>
+            <!-- Right: Lang + Theme Toggle -->
+            <div class="flex items-center gap-3">
+                <!-- Language Toggle -->
+                <button @click="toggleLang()" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-gray-600 hover:border-brand-gold transition-all text-xs">
+                    <span x-show="lang === 'ms'">🇲🇾 BM</span>
+                    <span x-show="lang === 'en'" x-cloak>🇬🇧 EN</span>
+                    <i class="fas fa-exchange-alt text-brand-gold text-[9px]"></i>
+                </button>
+                <!-- Dark/Light Toggle -->
+                <button @click="toggleDark()" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-gray-600 hover:border-brand-gold transition-all text-xs">
+                    <i x-show="darkMode" class="fas fa-sun text-brand-gold"></i>
+                    <i x-show="!darkMode" x-cloak class="fas fa-moon text-brand-gold"></i>
+                    <span x-text="darkMode ? 'Light' : 'Dark'"></span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- NAVIGATION BAR (Charitize Style - Sticky, Glassmorphism)     -->
+    <!-- ============================================================ -->
+    <nav class="sticky top-0 z-50 w-full transition-all duration-500 glass"
+         :class="darkMode ? 'bg-brand-dark/90 border-b border-gray-800' : 'bg-white/90 shadow-lg border-b border-gray-200'"
+         x-data="{ mobileOpen: false, scrolled: false }"
+         @scroll.window="scrolled = window.scrollY > 50">
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2">
+                    <div class="w-10 h-10 rounded-xl bg-brand-gold flex items-center justify-center">
+                        <span class="text-brand-dark font-heading font-black text-lg">O</span>
+                    </div>
+                    <div>
+                        <span class="font-heading font-bold text-xl tracking-tight"
+                              :class="darkMode ? 'text-white' : 'text-gray-900'">ONE</span><span class="font-heading font-bold text-xl text-brand-gold">XOX</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-1" x-data="scrollSpy()">
+                    <a href="#hero" class="nav-link px-4 py-2 rounded-full text-sm font-medium transition-all"
+                       :class="active === 'hero' ? 'bg-brand-gold text-brand-dark' : (darkMode ? 'text-gray-300 hover:bg-brand-gold/10 hover:text-brand-gold' : 'text-gray-600 hover:bg-brand-gold/10 hover:text-brand-gold')"
+                       x-text="t.nav.home">Utama</a>
+                    <a href="#about" class="nav-link px-4 py-2 rounded-full text-sm font-medium transition-all"
+                       :class="active === 'about' ? 'bg-brand-gold text-brand-dark' : (darkMode ? 'text-gray-300 hover:bg-brand-gold/10 hover:text-brand-gold' : 'text-gray-600 hover:bg-brand-gold/10 hover:text-brand-gold')"
+                       x-text="t.nav.about">Tentang</a>
+                    <a href="#features" class="nav-link px-4 py-2 rounded-full text-sm font-medium transition-all"
+                       :class="active === 'features' ? 'bg-brand-gold text-brand-dark' : (darkMode ? 'text-gray-300 hover:bg-brand-gold/10 hover:text-brand-gold' : 'text-gray-600 hover:bg-brand-gold/10 hover:text-brand-gold')"
+                       x-text="t.nav.features">Kelebihan</a>
+                    <a href="#plans" class="nav-link px-4 py-2 rounded-full text-sm font-medium transition-all"
+                       :class="active === 'plans' ? 'bg-brand-gold text-brand-dark' : (darkMode ? 'text-gray-300 hover:bg-brand-gold/10 hover:text-brand-gold' : 'text-gray-600 hover:bg-brand-gold/10 hover:text-brand-gold')"
+                       x-text="t.nav.plans">Pelan</a>
+                    <a href="#faq" class="nav-link px-4 py-2 rounded-full text-sm font-medium transition-all"
+                       :class="active === 'faq' ? 'bg-brand-gold text-brand-dark' : (darkMode ? 'text-gray-300 hover:bg-brand-gold/10 hover:text-brand-gold' : 'text-gray-600 hover:bg-brand-gold/10 hover:text-brand-gold')"
+                       x-text="t.nav.faq">FAQ</a>
+                    <a href="#contact" class="nav-link px-4 py-2 rounded-full text-sm font-medium transition-all"
+                       :class="active === 'contact' ? 'bg-brand-gold text-brand-dark' : (darkMode ? 'text-gray-300 hover:bg-brand-gold/10 hover:text-brand-gold' : 'text-gray-600 hover:bg-brand-gold/10 hover:text-brand-gold')"
+                       x-text="t.nav.contact">Hubungi</a>
+                </div>
+
+                <!-- CTA + Mobile Toggle -->
+                <div class="flex items-center gap-3">
+                    <!-- Hamburger -->
+                    <button @click="mobileOpen = !mobileOpen" class="md:hidden p-2 rounded-lg"
+                            :class="darkMode ? 'text-white hover:bg-gray-800' : 'text-gray-900 hover:bg-gray-100'">
+                        <i x-show="!mobileOpen" class="fas fa-bars text-xl"></i>
+                        <i x-show="mobileOpen" x-cloak class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Drawer -->
+        <div x-show="mobileOpen" x-cloak
+             x-transition:enter="transition ease-out duration-300"
+             x-transition:enter-start="opacity-0 -translate-y-4"
+             x-transition:enter-end="opacity-100 translate-y-0"
+             x-transition:leave="transition ease-in duration-200"
+             x-transition:leave-start="opacity-100 translate-y-0"
+             x-transition:leave-end="opacity-0 -translate-y-4"
+             class="md:hidden pb-4 px-4"
+             :class="darkMode ? 'bg-brand-dark/95' : 'bg-white/95'">
+            <div class="flex flex-col gap-1">
+                <a @click="mobileOpen = false" href="#hero" class="px-4 py-3 rounded-xl font-medium transition-all hover:bg-brand-gold/10 hover:text-brand-gold"
+                   :class="darkMode ? 'text-gray-300' : 'text-gray-600'"
+                   x-text="t.nav.home">Utama</a>
+                <a @click="mobileOpen = false" href="#about" class="px-4 py-3 rounded-xl font-medium transition-all hover:bg-brand-gold/10 hover:text-brand-gold"
+                   :class="darkMode ? 'text-gray-300' : 'text-gray-600'"
+                   x-text="t.nav.about">Tentang</a>
+                <a @click="mobileOpen = false" href="#features" class="px-4 py-3 rounded-xl font-medium transition-all hover:bg-brand-gold/10 hover:text-brand-gold"
+                   :class="darkMode ? 'text-gray-300' : 'text-gray-600'"
+                   x-text="t.nav.features">Kelebihan</a>
+                <a @click="mobileOpen = false" href="#plans" class="px-4 py-3 rounded-xl font-medium transition-all hover:bg-brand-gold/10 hover:text-brand-gold"
+                   :class="darkMode ? 'text-gray-300' : 'text-gray-600'"
+                   x-text="t.nav.plans">Pelan</a>
+                <a @click="mobileOpen = false" href="#faq" class="px-4 py-3 rounded-xl font-medium transition-all hover:bg-brand-gold/10 hover:text-brand-gold"
+                   :class="darkMode ? 'text-gray-300' : 'text-gray-600'"
+                   x-text="t.nav.faq">FAQ</a>
+                <a @click="mobileOpen = false" href="#contact" class="px-4 py-3 rounded-xl font-medium transition-all hover:bg-brand-gold/10 hover:text-brand-gold"
+                   :class="darkMode ? 'text-gray-300' : 'text-gray-600'"
+                   x-text="t.nav.contact">Hubungi</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================================ -->
+    <!-- HERO SECTION (Charitize Style: 2-col, big headline + image)  -->
+    <!-- ============================================================ -->
+    <section id="hero" class="relative overflow-hidden network-pattern transition-colors duration-500"
+             :class="darkMode ? 'bg-brand-dark' : 'bg-gradient-to-br from-white via-brand-light to-amber-50'">
+        <!-- Mesh gradient overlay -->
+        <div class="absolute inset-0 mesh-bg"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 md:py-24 lg:py-32">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-16 items-center">
+                <!-- Left: Content -->
+                <div class="order-2 lg:order-1 text-center lg:text-left">
+                    <!-- Badge -->
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-gold/10 border border-brand-gold/30 mb-6">
+                        <span class="w-2 h-2 rounded-full bg-brand-gold animate-pulse"></span>
+                        <span class="text-brand-gold text-sm font-semibold">ONEXOX 5G Ready</span>
+                    </div>
+
+                    <!-- Headline -->
+                    <h1 class="font-heading font-black text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-tight mb-6"
+                        :class="darkMode ? 'text-white' : 'text-gray-900'">
+                        <span x-text="t.hero.line1">INTERNET LAJU,</span><br>
+                        <span class="gradient-text" x-text="t.hero.line2">HARGA JIMAT</span><br>
+                        <span x-text="t.hero.line3" class="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl"
+                              :class="darkMode ? 'text-gray-300' : 'text-gray-600'">— Simkad Pilihan Bijak!</span>
+                    </h1>
+
+                    <!-- Subtitle -->
+                    <p class="text-base sm:text-lg mb-8 max-w-xl mx-auto lg:mx-0 leading-relaxed"
+                       :class="darkMode ? 'text-gray-400' : 'text-gray-600'"
+                       x-text="t.hero.subtitle">
+                    </p>
+
+                    <!-- CTA Buttons (Charitize Style: 2 buttons side by side) -->
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="#plans"
+                           class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-brand-gold text-brand-dark rounded-full font-heading font-bold text-lg hover:bg-brand-gold-light hover:shadow-xl hover:shadow-brand-gold/30 transition-all transform hover:-translate-y-0.5">
+                            <i class="fas fa-sim-card"></i>
+                            <span x-text="t.hero.ctaPlans">Lihat Pelan</span>
+                        </a>
+                        <a href="https://wa.me/60194130015" target="_blank"
+                           class="inline-flex items-center justify-center gap-2 px-8 py-4 border-2 border-brand-gold text-brand-gold rounded-full font-heading font-bold text-lg hover:bg-brand-gold hover:text-brand-dark transition-all transform hover:-translate-y-0.5">
+                            <i class="fab fa-whatsapp"></i>
+                            <span x-text="t.hero.ctaWhatsapp">WhatsApp Kami</span>
+                        </a>
+                    </div>
+
+                    <!-- Trust badges -->
+                    <div class="mt-8 flex items-center gap-4 sm:gap-6 justify-center lg:justify-start flex-wrap">
+                        <div class="flex items-center gap-2 text-sm" :class="darkMode ? 'text-gray-500' : 'text-gray-500'">
+                            <i class="fas fa-shield-halved text-brand-gold"></i>
+                            <span x-text="t.hero.badge1">Patuh Syariah</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm" :class="darkMode ? 'text-gray-500' : 'text-gray-500'">
+                            <i class="fas fa-tower-cell text-brand-gold"></i>
+                            <span>CelcomDigi</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm" :class="darkMode ? 'text-gray-500' : 'text-gray-500'">
+                            <i class="fas fa-certificate text-brand-gold"></i>
+                            <span>MCMC</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Visual (Charitize Style Image Area) -->
+                <div class="order-1 lg:order-2 flex justify-center lg:justify-end">
+                    <div class="relative w-full max-w-xs sm:max-w-sm md:max-w-md lg:max-w-lg">
+                        <!-- Main visual container -->
+                        <div class="relative rounded-3xl overflow-hidden border-4 shadow-2xl"
+                             :class="darkMode ? 'bg-brand-card border-brand-gold/20 shadow-brand-gold/10' : 'bg-white border-brand-gold/30 shadow-brand-gold/20'">
+                            <!-- SVG Illustration: 5G Phone -->
+                            <div class="aspect-[4/5] flex items-center justify-center p-8">
+                                <svg viewBox="0 0 400 500" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                                    <!-- Phone body -->
+                                    <rect x="100" y="30" width="200" height="400" rx="30" ry="30" 
+                                          :fill="darkMode ? '#1A1A2E' : '#E5E7EB'" stroke="#FFB800" stroke-width="3"/>
+                                    <!-- Screen -->
+                                    <rect x="115" y="60" width="170" height="340" rx="15" ry="15" 
+                                          :fill="darkMode ? '#0D0D0D' : '#FFFFFF'"/>
+                                    <!-- ONEXOX on screen -->
+                                    <text x="200" y="130" text-anchor="middle" fill="#FFB800" font-family="Poppins" font-weight="800" font-size="28">ONEXOX</text>
+                                    <text x="200" y="155" text-anchor="middle" fill="#FFB800" font-family="Poppins" font-weight="400" font-size="14">5G Ready</text>
+                                    <!-- Signal bars (bottom-aligned at y=220) -->
+                                    <rect x="163" y="208" width="10" height="12" rx="2" fill="#FFB800" opacity="0.4"/>
+                                    <rect x="176" y="201" width="10" height="19" rx="2" fill="#FFB800" opacity="0.5"/>
+                                    <rect x="189" y="192" width="10" height="28" rx="2" fill="#FFB800" opacity="0.7"/>
+                                    <rect x="202" y="182" width="10" height="38" rx="2" fill="#FFB800" opacity="0.85"/>
+                                    <rect x="215" y="172" width="10" height="48" rx="2" fill="#FFB800"/>
+                                    <!-- Data amount -->
+                                    <text x="200" y="272" text-anchor="middle" :fill="darkMode ? '#FFFFFF' : '#111827'" font-family="Poppins" font-weight="800" font-size="36">100GB</text>
+                                    <text x="200" y="295" text-anchor="middle" :fill="darkMode ? '#9CA3AF' : '#6B7280'" font-family="Inter" font-size="12">High-Speed Data</text>
+                                    <!-- RM badge -->
+                                    <text x="200" y="340" text-anchor="middle" fill="#FFB800" font-family="Poppins" font-weight="700" font-size="20">RM22/bln</text>
+                                    <!-- Home button area -->
+                                    <circle cx="200" cy="410" r="8" fill="none" stroke="#FFB800" stroke-width="1.5" opacity="0.5"/>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Floating badges -->
+                        <div class="absolute -top-2 -right-2 sm:-top-4 sm:-right-4 bg-brand-gold text-brand-dark px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl sm:rounded-2xl font-heading font-bold shadow-lg animate-float z-10">
+                            <span class="text-[10px] sm:text-xs">BERMULA</span><br>
+                            <span class="text-base sm:text-xl">RM22</span>
+                        </div>
+                        <div class="absolute -bottom-2 -left-2 sm:-bottom-4 sm:-left-4 px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl sm:rounded-2xl font-medium shadow-lg animate-float z-10"
+                             :class="darkMode ? 'bg-brand-card border border-gray-700 text-white' : 'bg-white border border-gray-200 text-gray-900'"
+                             style="animation-delay: -3s;">
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-infinity text-brand-gold"></i>
+                                <div>
+                                    <span class="text-xs block" :class="darkMode ? 'text-gray-400' : 'text-gray-500'" x-text="t.hero.unlimitedLabel">Panggilan</span>
+                                    <span class="text-sm font-bold" x-text="t.hero.unlimitedValue">Tanpa Had</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- BANNER STRIP WITH COUNTDOWN                                   -->
+    <!-- ============================================================ -->
+    <section class="relative py-5 sm:py-6 bg-brand-gold transition-colors duration-500"
+             x-data="countdown()">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center gap-4 md:gap-6 lg:gap-8">
+                <!-- Left: Icon + Text -->
+                <div class="flex items-center gap-3 sm:gap-4 flex-1 min-w-0">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-brand-dark flex items-center justify-center shadow-lg shrink-0">
+                        <i class="fas fa-tower-cell text-brand-gold text-base sm:text-lg"></i>
+                    </div>
+                    <p class="text-brand-dark font-heading font-bold text-sm sm:text-base md:text-lg leading-snug" x-text="t.banner.text"></p>
+                </div>
+
+                <!-- Center: Countdown -->
+                <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                    <div class="text-right shrink-0">
+                        <span class="block text-brand-dark font-bold text-sm leading-tight">🔥 Double Data</span>
+                        <span class="block text-brand-dark/60 text-xs" x-text="t.banner.countdownLabel">tamat dalam:</span>
+                    </div>
+                    <div class="flex gap-1.5">
+                        <div class="bg-brand-dark text-brand-gold px-2.5 py-1.5 rounded-lg text-center min-w-[46px]">
+                            <span class="font-heading font-black text-base leading-none block" x-text="days">00</span>
+                            <span class="block text-[8px] text-brand-gold/60 uppercase mt-0.5" x-text="t.banner.days">Hari</span>
+                        </div>
+                        <div class="bg-brand-dark text-brand-gold px-2.5 py-1.5 rounded-lg text-center min-w-[46px]">
+                            <span class="font-heading font-black text-base leading-none block" x-text="hours">00</span>
+                            <span class="block text-[8px] text-brand-gold/60 uppercase mt-0.5" x-text="t.banner.hours">Jam</span>
+                        </div>
+                        <div class="bg-brand-dark text-brand-gold px-2.5 py-1.5 rounded-lg text-center min-w-[46px]">
+                            <span class="font-heading font-black text-base leading-none block" x-text="minutes">00</span>
+                            <span class="block text-[8px] text-brand-gold/60 uppercase mt-0.5" x-text="t.banner.mins">Min</span>
+                        </div>
+                        <div class="bg-brand-dark text-brand-gold px-2.5 py-1.5 rounded-lg text-center min-w-[46px]">
+                            <span class="font-heading font-black text-base leading-none block" x-text="seconds">00</span>
+                            <span class="block text-[8px] text-brand-gold/60 uppercase mt-0.5" x-text="t.banner.secs">Saat</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: CTA Button -->
+                <a href="#plans" class="inline-flex items-center gap-2 px-5 py-2.5 bg-brand-dark text-brand-gold rounded-full font-semibold hover:bg-brand-darker transition-all text-sm shrink-0 whitespace-nowrap">
+                    <span x-text="t.banner.cta">Ketahui Lebih</span>
+                    <i class="fas fa-arrow-right text-xs"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- STATS BAR (Charitize Stats: 500 | 70 | 3000 | 7000)          -->
+    <!-- ============================================================ -->
+    <section class="py-10 sm:py-12 md:py-16 transition-colors duration-500 relative overflow-hidden"
+             :class="darkMode ? 'bg-brand-darker' : 'bg-gray-50 border-y border-gray-100'"
+             x-data="animatedStats()" x-intersect.once="startCounting()">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-4">
+                <template x-for="(stat, i) in items" :key="i">
+                    <div class="text-center group">
+                        <div class="text-3xl sm:text-4xl md:text-5xl font-heading font-black text-brand-gold mb-1 sm:mb-2 group-hover:scale-110 transition-transform"
+                             x-text="stat.display"></div>
+                        <div class="text-sm font-medium"
+                             :class="darkMode ? 'text-gray-400' : 'text-gray-600'"
+                             x-text="stat.label"></div>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- PARTNER / TRUST LOGOS STRIP                                   -->
+    <!-- ============================================================ -->
+    <section class="py-6 sm:py-8 transition-colors duration-500 border-y"
+             :class="darkMode ? 'bg-brand-dark/50 border-gray-800' : 'bg-white border-gray-100'">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <p class="text-center text-xs uppercase tracking-widest mb-4 sm:mb-6 font-semibold"
+               :class="darkMode ? 'text-gray-500' : 'text-gray-400'"
+               x-text="lang === 'ms' ? 'Disokong & Diiktiraf Oleh' : 'Supported & Recognised By'"></p>
+            <div class="flex items-center justify-center gap-6 sm:gap-10 md:gap-14 flex-wrap opacity-60 hover:opacity-100 transition-opacity duration-500">
+                <!-- XOX Berhad -->
+                <div class="flex flex-col items-center gap-1 group">
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl flex items-center justify-center transition-transform group-hover:scale-110"
+                         :class="darkMode ? 'bg-gray-800' : 'bg-gray-100'">
+                        <span class="font-heading font-black text-brand-gold text-sm sm:text-base">XOX</span>
+                    </div>
+                    <span class="text-[9px] sm:text-[10px] font-medium" :class="darkMode ? 'text-gray-500' : 'text-gray-400'">XOX Berhad</span>
+                </div>
+                <!-- CelcomDigi -->
+                <div class="flex flex-col items-center gap-1 group">
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl flex items-center justify-center transition-transform group-hover:scale-110"
+                         :class="darkMode ? 'bg-gray-800' : 'bg-gray-100'">
+                        <i class="fas fa-tower-cell text-brand-gold text-lg sm:text-xl"></i>
+                    </div>
+                    <span class="text-[9px] sm:text-[10px] font-medium" :class="darkMode ? 'text-gray-500' : 'text-gray-400'">CelcomDigi</span>
+                </div>
+                <!-- MCMC -->
+                <div class="flex flex-col items-center gap-1 group">
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl flex items-center justify-center transition-transform group-hover:scale-110"
+                         :class="darkMode ? 'bg-gray-800' : 'bg-gray-100'">
+                        <i class="fas fa-shield-halved text-brand-gold text-lg sm:text-xl"></i>
+                    </div>
+                    <span class="text-[9px] sm:text-[10px] font-medium" :class="darkMode ? 'text-gray-500' : 'text-gray-400'">MCMC</span>
+                </div>
+                <!-- SKMM -->
+                <div class="flex flex-col items-center gap-1 group">
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl flex items-center justify-center transition-transform group-hover:scale-110"
+                         :class="darkMode ? 'bg-gray-800' : 'bg-gray-100'">
+                        <i class="fas fa-certificate text-brand-gold text-lg sm:text-xl"></i>
+                    </div>
+                    <span class="text-[9px] sm:text-[10px] font-medium" :class="darkMode ? 'text-gray-500' : 'text-gray-400'">CFM</span>
+                </div>
+                <!-- Patuh Syariah -->
+                <div class="flex flex-col items-center gap-1 group">
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl flex items-center justify-center transition-transform group-hover:scale-110"
+                         :class="darkMode ? 'bg-gray-800' : 'bg-gray-100'">
+                        <i class="fas fa-moon text-brand-gold text-lg sm:text-xl"></i>
+                    </div>
+                    <span class="text-[9px] sm:text-[10px] font-medium" :class="darkMode ? 'text-gray-500' : 'text-gray-400'">Patuh Syariah</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- ABOUT SECTION (Charitize "Join Hands, Change the World")      -->
+    <!-- ============================================================ -->
+    <section id="about" class="py-12 sm:py-16 md:py-24 transition-colors duration-500 relative network-pattern section-fade"
+             :class="darkMode ? 'bg-brand-dark' : 'bg-white'">
+        <div class="absolute inset-0 mesh-bg"></div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-16 items-center">
+                <!-- Left: Image/Visual -->
+                <div class="relative">
+                    <div class="rounded-3xl overflow-hidden shadow-2xl"
+                         :class="darkMode ? 'shadow-brand-gold/5' : 'shadow-gray-300/50'">
+                        <!-- SVG Abstract Visual -->
+                        <div class="aspect-[4/3] flex items-center justify-center p-12"
+                             :class="darkMode ? 'bg-brand-card' : 'bg-white border border-gray-200'">
+                            <svg viewBox="0 0 400 300" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Network globe -->
+                                <circle cx="200" cy="150" r="100" fill="none" stroke="#FFB800" stroke-width="2" opacity="0.3"/>
+                                <ellipse cx="200" cy="150" rx="100" ry="40" fill="none" stroke="#FFB800" stroke-width="1.5" opacity="0.2"/>
+                                <ellipse cx="200" cy="150" rx="40" ry="100" fill="none" stroke="#FFB800" stroke-width="1.5" opacity="0.2"/>
+                                <!-- Connection dots -->
+                                <circle cx="200" cy="50" r="6" fill="#FFB800"/>
+                                <circle cx="300" cy="150" r="6" fill="#FFB800"/>
+                                <circle cx="200" cy="250" r="6" fill="#FFB800"/>
+                                <circle cx="100" cy="150" r="6" fill="#FFB800"/>
+                                <circle cx="260" cy="80" r="4" fill="#FFB800" opacity="0.7"/>
+                                <circle cx="140" cy="220" r="4" fill="#FFB800" opacity="0.7"/>
+                                <circle cx="260" cy="220" r="4" fill="#FFB800" opacity="0.7"/>
+                                <circle cx="140" cy="80" r="4" fill="#FFB800" opacity="0.7"/>
+                                <!-- Center logo -->
+                                <circle cx="200" cy="150" r="30" fill="#FFB800" opacity="0.15"/>
+                                <text x="200" y="145" text-anchor="middle" fill="#FFB800" font-family="Poppins" font-weight="800" font-size="14">ONE</text>
+                                <text x="200" y="163" text-anchor="middle" fill="#FFB800" font-family="Poppins" font-weight="800" font-size="14">XOX</text>
+                                <!-- Lines connecting dots -->
+                                <line x1="200" y1="50" x2="260" y2="80" stroke="#FFB800" stroke-width="1" opacity="0.3"/>
+                                <line x1="260" y1="80" x2="300" y2="150" stroke="#FFB800" stroke-width="1" opacity="0.3"/>
+                                <line x1="300" y1="150" x2="260" y2="220" stroke="#FFB800" stroke-width="1" opacity="0.3"/>
+                                <line x1="260" y1="220" x2="200" y2="250" stroke="#FFB800" stroke-width="1" opacity="0.3"/>
+                                <line x1="200" y1="250" x2="140" y2="220" stroke="#FFB800" stroke-width="1" opacity="0.3"/>
+                                <line x1="140" y1="220" x2="100" y2="150" stroke="#FFB800" stroke-width="1" opacity="0.3"/>
+                                <line x1="100" y1="150" x2="140" y2="80" stroke="#FFB800" stroke-width="1" opacity="0.3"/>
+                                <line x1="140" y1="80" x2="200" y2="50" stroke="#FFB800" stroke-width="1" opacity="0.3"/>
+                                <!-- Signal waves -->
+                                <path d="M340 40 Q360 30, 380 40" fill="none" stroke="#FFB800" stroke-width="2" opacity="0.4"/>
+                                <path d="M345 50 Q360 40, 375 50" fill="none" stroke="#FFB800" stroke-width="2" opacity="0.6"/>
+                                <path d="M350 58 Q360 52, 370 58" fill="none" stroke="#FFB800" stroke-width="2" opacity="0.8"/>
+                                <text x="360" y="26" text-anchor="middle" fill="#FFB800" font-family="Poppins" font-weight="700" font-size="14">5G</text>
+                            </svg>
+                        </div>
+                    </div>
+                    <!-- Year badge -->
+                    <div class="absolute -bottom-3 -right-3 sm:-bottom-6 sm:-right-6 bg-brand-gold text-brand-dark px-4 py-3 sm:px-6 sm:py-4 rounded-xl sm:rounded-2xl shadow-xl z-10">
+                        <span class="block text-[10px] sm:text-xs font-medium">MVNO</span>
+                        <span class="block text-lg sm:text-2xl font-heading font-black" x-text="t.about.since">Sejak 2005</span>
+                    </div>
+                </div>
+
+                <!-- Right: Content -->
+                <div>
+                    <!-- Label -->
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-gold/10 border border-brand-gold/30 mb-4">
+                        <span class="text-brand-gold text-xs font-semibold uppercase tracking-wider" x-text="t.about.label">Tentang Kami</span>
+                    </div>
+
+                    <h2 class="font-heading font-bold text-3xl sm:text-4xl mb-6"
+                        :class="darkMode ? 'text-white' : 'text-gray-900'"
+                        x-text="t.about.heading">
+                    </h2>
+
+                    <p class="text-base leading-relaxed mb-6"
+                       :class="darkMode ? 'text-gray-400' : 'text-gray-600'"
+                       x-text="t.about.desc1"></p>
+
+                    <!-- Mission Box (Charitize Style) -->
+                    <div class="p-6 rounded-2xl border-2 border-brand-gold/30 mb-6"
+                         :class="darkMode ? 'bg-brand-gold/5' : 'bg-amber-50'">
+                        <h3 class="font-heading font-bold text-lg text-brand-gold mb-3" x-text="t.about.missionTitle">Misi Kami</h3>
+                        <p class="text-sm leading-relaxed"
+                           :class="darkMode ? 'text-gray-300' : 'text-gray-700'"
+                           x-text="t.about.missionDesc"></p>
+                    </div>
+
+                    <!-- Bullet List (Charitize checkmarks) -->
+                    <ul class="space-y-3 mb-8">
+                        <template x-for="(item, i) in t.about.bullets" :key="i">
+                            <li class="flex items-center gap-3">
+                                <div class="w-6 h-6 rounded-full bg-brand-gold/20 flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-check text-brand-gold text-xs"></i>
+                                </div>
+                                <span class="text-sm font-medium"
+                                      :class="darkMode ? 'text-gray-300' : 'text-gray-700'"
+                                      x-text="item"></span>
+                            </li>
+                        </template>
+                    </ul>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- FEATURES GRID (Charitize "What We Do" 6-card grid)            -->
+    <!-- ============================================================ -->
+    <section id="features" class="py-12 sm:py-16 md:py-24 transition-colors duration-500 section-fade"
+             :class="darkMode ? 'bg-brand-darker' : 'bg-gray-50'">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center mb-10 sm:mb-16">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-gold/10 border border-brand-gold/30 mb-4">
+                    <span class="text-brand-gold text-xs font-semibold uppercase tracking-wider" x-text="t.features.label">Kelebihan</span>
+                </div>
+                <h2 class="font-heading font-bold text-3xl sm:text-4xl mb-4"
+                    :class="darkMode ? 'text-white' : 'text-gray-900'"
+                    x-text="t.features.heading"></h2>
+                <p class="max-w-2xl mx-auto"
+                   :class="darkMode ? 'text-gray-400' : 'text-gray-600'"
+                   x-text="t.features.subheading"></p>
+            </div>
+
+            <!-- 6-Card Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8">
+                <template x-for="(feat, i) in t.features.items" :key="i">
+                    <div class="group p-6 sm:p-8 rounded-2xl border transition-all duration-300 hover:-translate-y-2 hover:shadow-xl card-shine cursor-default"
+                         :class="darkMode 
+                            ? 'bg-brand-card border-gray-800 hover:border-brand-gold/30 hover:shadow-brand-gold/10' 
+                            : 'bg-white border-gray-200 shadow-sm hover:border-brand-gold/50 hover:shadow-brand-gold/15'">
+                        <!-- Icon Circle -->
+                        <div class="w-16 h-16 rounded-2xl bg-brand-gold/10 flex items-center justify-center mb-6 group-hover:bg-brand-gold/20 transition-colors">
+                            <i :class="feat.icon + ' text-brand-gold text-2xl'"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-xl mb-3"
+                            :class="darkMode ? 'text-white' : 'text-gray-900'"
+                            x-text="feat.title"></h3>
+                        <p class="text-sm leading-relaxed"
+                           :class="darkMode ? 'text-gray-400' : 'text-gray-600'"
+                           x-text="feat.desc"></p>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- WHY CHOOSE US (Charitize "Few Reasons Why People Choosing Us")-->
+    <!-- ============================================================ -->
+    <section class="py-12 sm:py-16 md:py-24 transition-colors duration-500 relative network-pattern section-fade"
+             :class="darkMode ? 'bg-brand-dark' : 'bg-white'">
+        <div class="absolute inset-0 mesh-bg"></div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-16 items-center">
+                <!-- Left: Image/Visual -->
+                <div class="flex justify-center">
+                    <div class="relative w-full max-w-xs sm:max-w-sm md:max-w-md">
+                        <div class="rounded-3xl overflow-hidden p-8"
+                             :class="darkMode ? 'bg-brand-card border border-gray-800' : 'bg-white shadow-xl border border-gray-100'">
+                            <svg viewBox="0 0 350 400" class="w-full" xmlns="http://www.w3.org/2000/svg">
+                                <!-- SIM Card -->
+                                <rect x="75" y="40" width="200" height="320" rx="20" ry="20" fill="#FFB800" opacity="0.15"/>
+                                <rect x="75" y="40" width="200" height="320" rx="20" ry="20" fill="none" stroke="#FFB800" stroke-width="2"/>
+                                <!-- SIM chip -->
+                                <rect x="115" y="120" width="120" height="90" rx="10" fill="#FFB800" opacity="0.25"/>
+                                <rect x="115" y="120" width="120" height="90" rx="10" fill="none" stroke="#FFB800" stroke-width="1.5"/>
+                                <line x1="175" y1="120" x2="175" y2="210" stroke="#FFB800" stroke-width="1" opacity="0.5"/>
+                                <line x1="115" y1="165" x2="235" y2="165" stroke="#FFB800" stroke-width="1" opacity="0.5"/>
+                                <line x1="145" y1="120" x2="145" y2="210" stroke="#FFB800" stroke-width="0.5" opacity="0.3"/>
+                                <line x1="205" y1="120" x2="205" y2="210" stroke="#FFB800" stroke-width="0.5" opacity="0.3"/>
+                                <line x1="115" y1="145" x2="235" y2="145" stroke="#FFB800" stroke-width="0.5" opacity="0.3"/>
+                                <line x1="115" y1="185" x2="235" y2="185" stroke="#FFB800" stroke-width="0.5" opacity="0.3"/>
+                                <!-- Text on SIM -->
+                                <text x="175" y="270" text-anchor="middle" fill="#FFB800" font-family="Poppins" font-weight="800" font-size="24">ONEXOX</text>
+                                <text x="175" y="295" text-anchor="middle" fill="#FFB800" font-family="Inter" font-weight="400" font-size="12" opacity="0.7">MVNO • 5G Ready</text>
+                                <!-- Corner ribbon -->
+                                <path d="M75 40 L75 100 L135 40 Z" fill="#FFB800" opacity="0.2"/>
+                                <text x="93" y="70" fill="#FFB800" font-family="Poppins" font-weight="700" font-size="11" transform="rotate(-45 93 70)">5G</text>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Numbered Reasons -->
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-gold/10 border border-brand-gold/30 mb-4">
+                        <span class="text-brand-gold text-xs font-semibold uppercase tracking-wider" x-text="t.whyUs.label">Kenapa Kami</span>
+                    </div>
+                    <h2 class="font-heading font-bold text-3xl sm:text-4xl mb-8"
+                        :class="darkMode ? 'text-white' : 'text-gray-900'"
+                        x-text="t.whyUs.heading"></h2>
+                    
+                    <div class="space-y-6">
+                        <template x-for="(reason, i) in t.whyUs.reasons" :key="i">
+                            <div class="flex gap-4 group">
+                                <!-- Number Circle -->
+                                <div class="w-12 h-12 rounded-full bg-brand-gold text-brand-dark flex items-center justify-center flex-shrink-0 font-heading font-black text-lg group-hover:scale-110 transition-transform"
+                                     x-text="i + 1"></div>
+                                <div>
+                                    <h4 class="font-heading font-bold text-lg mb-1"
+                                        :class="darkMode ? 'text-white' : 'text-gray-900'"
+                                        x-text="reason.title"></h4>
+                                    <p class="text-sm" :class="darkMode ? 'text-gray-400' : 'text-gray-600'"
+                                       x-text="reason.desc"></p>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- PLANS — ONE-X PREPAID (Charitize "Donation Causes" Cards)     -->
+    <!-- ============================================================ -->
+    <section id="plans" class="py-12 sm:py-16 md:py-24 transition-colors duration-500 section-fade"
+             :class="darkMode ? 'bg-brand-darker' : 'bg-white'">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center mb-10 sm:mb-16">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-gold/10 border border-brand-gold/30 mb-4">
+                    <span class="text-brand-gold text-xs font-semibold uppercase tracking-wider">ONE-X PREPAID</span>
+                </div>
+                <h2 class="font-heading font-bold text-3xl sm:text-4xl mb-4"
+                    :class="darkMode ? 'text-white' : 'text-gray-900'"
+                    x-text="t.prepaid.heading"></h2>
+                <p class="max-w-2xl mx-auto"
+                   :class="darkMode ? 'text-gray-400' : 'text-gray-600'"
+                   x-text="t.prepaid.subheading"></p>
+            </div>
+
+            <!-- 3 Plan Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 md:gap-8">
+                <template x-for="(plan, i) in prepaidPlans" :key="i">
+                    <div class="relative rounded-2xl border overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:shadow-xl card-shine flex flex-col"
+                         :class="[
+                            darkMode 
+                                ? 'bg-brand-card border-gray-800 hover:border-brand-gold/30 hover:shadow-brand-gold/10' 
+                                : 'bg-white border-gray-200 shadow-sm hover:border-brand-gold/50 hover:shadow-brand-gold/15',
+                            plan.popular ? 'ring-2 ring-brand-gold' : ''
+                         ]">
+                        <!-- Popular Badge -->
+                        <div x-show="plan.popular" x-cloak class="absolute top-4 right-4 bg-brand-gold text-brand-dark text-xs font-bold px-3 py-1 rounded-full">
+                            ⭐ <span x-text="t.prepaid.popularBadge">Popular</span>
+                        </div>
+                        <!-- Double Data Badge -->
+                        <div x-show="plan.doubleData" x-cloak class="absolute top-4 left-4 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full animate-pulse">
+                            🔥 Double Data 2026
+                        </div>
+
+                        <!-- Card Header -->
+                        <div class="p-6 pb-4 text-center border-b"
+                             :class="darkMode ? 'border-gray-800' : 'border-gray-100'">
+                            <h3 class="font-heading font-bold text-xl mb-2"
+                                :class="darkMode ? 'text-white' : 'text-gray-900'"
+                                x-text="plan.name"></h3>
+                            <div class="flex items-baseline justify-center gap-1">
+                                <span class="text-4xl font-heading font-black text-brand-gold" x-text="'RM' + plan.price"></span>
+                                <span class="text-sm" :class="darkMode ? 'text-gray-400' : 'text-gray-500'"
+                                      x-text="'/' + t.prepaid.month">/ bulan</span>
+                            </div>
+                        </div>
+
+                        <!-- Data Visual -->
+                        <div class="px-6 py-4 text-center"
+                             :class="darkMode ? 'bg-brand-gold/5' : 'bg-amber-50'">
+                            <div class="text-3xl font-heading font-black text-brand-gold mb-1" x-text="plan.data"></div>
+                            <div class="text-xs" :class="darkMode ? 'text-gray-400' : 'text-gray-500'" x-text="plan.dataDesc"></div>
+                        </div>
+
+                        <!-- Features List -->
+                        <div class="p-6 flex-grow">
+                            <ul class="space-y-3">
+                                <template x-for="(feat, j) in plan.features" :key="j">
+                                    <li class="flex items-start gap-3 text-sm">
+                                        <i class="fas fa-check-circle text-brand-gold mt-0.5 flex-shrink-0"></i>
+                                        <span :class="darkMode ? 'text-gray-300' : 'text-gray-700'" x-text="feat"></span>
+                                    </li>
+                                </template>
+                            </ul>
+                        </div>
+
+                        <!-- CTA Buttons -->
+                        <div class="p-6 pt-0 space-y-3">
+                            <a :href="'https://wa.me/60194130015?text=' + encodeURIComponent(plan.waMsg)" target="_blank"
+                               class="w-full flex items-center justify-center gap-2 px-4 py-3 bg-green-500 text-white rounded-xl font-semibold hover:bg-green-600 transition-all text-sm">
+                                <i class="fab fa-whatsapp text-lg"></i>
+                                <span x-text="t.prepaid.waBtn">WhatsApp Kami</span>
+                            </a>
+                        </div>
+                    </div>
+                </template>
+            </div>
+
+            <!-- Data Add-On Note -->
+            <div class="mt-8 text-center">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm"
+                     :class="darkMode ? 'bg-brand-card border border-gray-800 text-gray-400' : 'bg-gray-100 text-gray-600'">
+                    <i class="fas fa-plus-circle text-brand-gold"></i>
+                    <span x-text="t.prepaid.addOn">Data Add-On: 20GB — RM15</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- PLANS — ONEXOX BLACK POSTPAID                                 -->
+    <!-- ============================================================ -->
+    <section class="py-12 sm:py-16 md:py-24 transition-colors duration-500 relative network-pattern section-fade"
+             :class="darkMode ? 'bg-brand-dark' : 'bg-brand-light'">
+        <div class="absolute inset-0 mesh-bg"></div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center mb-10 sm:mb-16">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-gold/10 border border-brand-gold/30 mb-4">
+                    <span class="text-brand-gold text-xs font-semibold uppercase tracking-wider">ONEXOX BLACK</span>
+                </div>
+                <h2 class="font-heading font-bold text-3xl sm:text-4xl mb-4"
+                    :class="darkMode ? 'text-white' : 'text-gray-900'"
+                    x-text="t.postpaid.heading"></h2>
+                <p class="max-w-2xl mx-auto"
+                   :class="darkMode ? 'text-gray-400' : 'text-gray-600'"
+                   x-text="t.postpaid.subheading"></p>
+                <p class="mt-2 text-xs text-brand-gold" x-text="t.postpaid.sstNote">*Harga tidak termasuk SST 6%</p>
+            </div>
+
+            <!-- 6 Plan Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8">
+                <template x-for="(plan, i) in postpaidPlans" :key="i">
+                    <div class="relative rounded-2xl border overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:shadow-xl card-shine flex flex-col"
+                         :class="[
+                            darkMode 
+                                ? 'bg-brand-card border-gray-800 hover:border-brand-gold/30 hover:shadow-brand-gold/10' 
+                                : 'bg-white border-gray-200 shadow-sm hover:border-brand-gold/50 hover:shadow-brand-gold/15',
+                            plan.popular ? 'ring-2 ring-brand-gold' : ''
+                         ]">
+                        <!-- Badges -->
+                        <div class="absolute top-4 right-4 flex gap-2">
+                            <div x-show="plan.popular" x-cloak class="bg-brand-gold text-brand-dark text-xs font-bold px-3 py-1 rounded-full">
+                                ⭐ <span x-text="t.postpaid.bestValue">Nilai Terbaik</span>
+                            </div>
+                            <div x-show="plan.student" x-cloak class="bg-blue-500 text-white text-xs font-bold px-3 py-1 rounded-full">
+                                🎓 <span x-text="t.postpaid.studentBadge">Pelajar</span>
+                            </div>
+                        </div>
+
+                        <!-- Card Header -->
+                        <div class="p-6 pb-4 text-center border-b"
+                             :class="darkMode ? 'border-gray-800' : 'border-gray-100'">
+                            <h3 class="font-heading font-bold text-lg mb-2"
+                                :class="darkMode ? 'text-white' : 'text-gray-900'"
+                                x-text="plan.name"></h3>
+                            <div class="flex items-baseline justify-center gap-1">
+                                <span class="text-4xl font-heading font-black text-brand-gold" x-text="'RM' + plan.price"></span>
+                                <span class="text-sm" :class="darkMode ? 'text-gray-400' : 'text-gray-500'"
+                                      x-text="'/' + t.postpaid.month + '*'">/ bulan*</span>
+                            </div>
+                        </div>
+
+                        <!-- Data Display -->
+                        <div class="px-6 py-4 text-center"
+                             :class="darkMode ? 'bg-brand-gold/5' : 'bg-amber-50'">
+                            <div class="text-3xl font-heading font-black text-brand-gold mb-1" x-text="plan.data"></div>
+                            <div class="text-xs" :class="darkMode ? 'text-gray-400' : 'text-gray-500'" x-text="plan.dataDesc"></div>
+                        </div>
+
+                        <!-- Features -->
+                        <div class="p-6 flex-grow">
+                            <ul class="space-y-3">
+                                <template x-for="(feat, j) in plan.features" :key="j">
+                                    <li class="flex items-start gap-3 text-sm">
+                                        <i class="fas fa-check-circle text-brand-gold mt-0.5 flex-shrink-0"></i>
+                                        <span :class="darkMode ? 'text-gray-300' : 'text-gray-700'" x-text="feat"></span>
+                                    </li>
+                                </template>
+                            </ul>
+                        </div>
+
+                        <!-- CTA Buttons -->
+                        <div class="p-6 pt-0 space-y-3">
+                            <a :href="'https://wa.me/60194130015?text=' + encodeURIComponent(plan.waMsg)" target="_blank"
+                               class="w-full flex items-center justify-center gap-2 px-4 py-3 bg-green-500 text-white rounded-xl font-semibold hover:bg-green-600 transition-all text-sm">
+                                <i class="fab fa-whatsapp text-lg"></i>
+                                <span x-text="t.postpaid.waBtn">WhatsApp Kami</span>
+                            </a>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- COMPARISON TABLE                                              -->
+    <!-- ============================================================ -->
+    <section class="py-12 sm:py-16 md:py-24 transition-colors duration-500 section-fade"
+             :class="darkMode ? 'bg-brand-dark' : 'bg-white'">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-8 sm:mb-12">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-gold/10 border border-brand-gold/30 mb-4">
+                    <span class="text-brand-gold text-xs font-semibold uppercase tracking-wider" x-text="t.compare.label">Perbandingan</span>
+                </div>
+                <h2 class="font-heading font-bold text-3xl sm:text-4xl mb-4"
+                    :class="darkMode ? 'text-white' : 'text-gray-900'"
+                    x-text="t.compare.heading"></h2>
+            </div>
+            <div class="overflow-x-auto rounded-2xl border"
+                 :class="darkMode ? 'border-gray-800' : 'border-gray-200'">
+                <table class="w-full text-sm">
+                    <thead>
+                        <tr :class="darkMode ? 'bg-brand-card' : 'bg-gray-50'">
+                            <th class="text-left px-3 sm:px-6 py-3 sm:py-4 font-heading font-bold text-xs sm:text-sm" :class="darkMode ? 'text-white' : 'text-gray-900'" x-text="t.compare.feature">Ciri</th>
+                            <th class="text-center px-3 sm:px-6 py-3 sm:py-4 font-heading font-bold text-brand-gold text-xs sm:text-sm">ONE-X Prepaid</th>
+                            <th class="text-center px-3 sm:px-6 py-3 sm:py-4 font-heading font-bold text-brand-gold text-xs sm:text-sm">BLACK Postpaid</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template x-for="(row, i) in t.compare.rows" :key="i">
+                            <tr class="border-t" :class="darkMode ? 'border-gray-800' : 'border-gray-100'">
+                                <td class="px-3 sm:px-6 py-3 sm:py-4 font-medium text-xs sm:text-sm" :class="darkMode ? 'text-gray-300' : 'text-gray-700'" x-text="row.feature"></td>
+                                <td class="px-3 sm:px-6 py-3 sm:py-4 text-center text-xs sm:text-sm" :class="darkMode ? 'text-gray-400' : 'text-gray-600'" x-text="row.prepaid"></td>
+                                <td class="px-3 sm:px-6 py-3 sm:py-4 text-center text-xs sm:text-sm" :class="darkMode ? 'text-gray-400' : 'text-gray-600'" x-text="row.postpaid"></td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- MORE PRODUCTS (Charitize "Global Movement" image cards)       -->
+    <!-- ============================================================ -->
+    <section class="py-12 sm:py-16 md:py-24 transition-colors duration-500 section-fade"
+             :class="darkMode ? 'bg-brand-darker' : 'bg-gray-50'">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center mb-10 sm:mb-16">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-gold/10 border border-brand-gold/30 mb-4">
+                    <span class="text-brand-gold text-xs font-semibold uppercase tracking-wider" x-text="t.products.label">Produk Lain</span>
+                </div>
+                <h2 class="font-heading font-bold text-3xl sm:text-4xl mb-4"
+                    :class="darkMode ? 'text-white' : 'text-gray-900'"
+                    x-text="t.products.heading"></h2>
+            </div>
+
+            <!-- 3 Product Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 md:gap-8">
+                <template x-for="(prod, i) in t.products.items" :key="i">
+                    <div class="group rounded-2xl border overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
+                         :class="darkMode 
+                            ? 'bg-brand-card border-gray-800 hover:border-brand-gold/30 hover:shadow-brand-gold/10' 
+                            : 'bg-white border-gray-200 shadow-sm hover:border-brand-gold/50 hover:shadow-brand-gold/15'">
+                        <!-- Icon Area (like image area in Charitize) -->
+                        <div class="h-48 flex items-center justify-center"
+                             :class="darkMode ? 'bg-brand-dark' : 'bg-amber-50/60'">
+                            <div class="w-20 h-20 rounded-2xl bg-brand-gold/10 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                <i :class="prod.icon + ' text-brand-gold text-3xl'"></i>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-heading font-bold text-xl mb-3"
+                                :class="darkMode ? 'text-white' : 'text-gray-900'"
+                                x-text="prod.title"></h3>
+                            <p class="text-sm mb-6 leading-relaxed"
+                               :class="darkMode ? 'text-gray-400' : 'text-gray-600'"
+                               x-text="prod.desc"></p>
+                            <a :href="'https://wa.me/60194130015?text=' + encodeURIComponent(prod.waMsg)" target="_blank"
+                               class="inline-flex items-center gap-2 px-4 py-2 bg-green-500 text-white rounded-xl font-semibold hover:bg-green-600 transition-all text-sm">
+                                <i class="fab fa-whatsapp"></i>
+                                <span x-text="t.products.waBtn">WhatsApp Kami</span>
+                            </a>
+                        </div>
+                    </div>
+                </template>
+            </div>
+
+            <!-- App Download -->
+            <div class="mt-10 sm:mt-16 text-center">
+                <h3 class="font-heading font-bold text-xl mb-6"
+                    :class="darkMode ? 'text-white' : 'text-gray-900'"
+                    x-text="t.products.appTitle">Muat Turun Aplikasi XOX 5G</h3>
+                <div class="flex items-center justify-center gap-4 flex-wrap">
+                    <a href="https://xoxplan.com/app" target="_blank"
+                       class="inline-flex items-center gap-3 px-6 py-3 rounded-xl border transition-all hover:-translate-y-1"
+                       :class="darkMode ? 'bg-brand-card border-gray-700 hover:border-brand-gold/30' : 'bg-white border-gray-200 shadow-sm hover:border-brand-gold/50'">
+                        <i class="fab fa-google-play text-2xl text-brand-gold"></i>
+                        <div class="text-left">
+                            <span class="block text-[10px] uppercase tracking-wider" :class="darkMode ? 'text-gray-500' : 'text-gray-400'">GET IT ON</span>
+                            <span class="block font-semibold text-sm" :class="darkMode ? 'text-white' : 'text-gray-900'">Google Play</span>
+                        </div>
+                    </a>
+                    <a href="https://xoxplan.com/app" target="_blank"
+                       class="inline-flex items-center gap-3 px-6 py-3 rounded-xl border transition-all hover:-translate-y-1"
+                       :class="darkMode ? 'bg-brand-card border-gray-700 hover:border-brand-gold/30' : 'bg-white border-gray-200 shadow-sm hover:border-brand-gold/50'">
+                        <i class="fab fa-apple text-2xl text-brand-gold"></i>
+                        <div class="text-left">
+                            <span class="block text-[10px] uppercase tracking-wider" :class="darkMode ? 'text-gray-500' : 'text-gray-400'">DOWNLOAD ON</span>
+                            <span class="block font-semibold text-sm" :class="darkMode ? 'text-white' : 'text-gray-900'">App Store</span>
+                        </div>
+                    </a>
+                    <a href="https://appgallery.huawei.com/app/C101429711" target="_blank"
+                       class="inline-flex items-center gap-3 px-6 py-3 rounded-xl border transition-all hover:-translate-y-1"
+                       :class="darkMode ? 'bg-brand-card border-gray-700 hover:border-brand-gold/30' : 'bg-white border-gray-200 shadow-sm hover:border-brand-gold/50'">
+                        <i class="fas fa-mobile-alt text-2xl text-brand-gold"></i>
+                        <div class="text-left">
+                            <span class="block text-[10px] uppercase tracking-wider" :class="darkMode ? 'text-gray-500' : 'text-gray-400'">EXPLORE IT ON</span>
+                            <span class="block font-semibold text-sm" :class="darkMode ? 'text-white' : 'text-gray-900'">AppGallery</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- TESTIMONIALS                                                  -->
+    <!-- ============================================================ -->
+    <section class="py-12 sm:py-16 md:py-24 transition-colors duration-500 relative network-pattern section-fade"
+             :class="darkMode ? 'bg-brand-dark' : 'bg-white'">
+        <div class="absolute inset-0 mesh-bg"></div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-8 sm:mb-12">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-gold/10 border border-brand-gold/30 mb-4">
+                    <span class="text-brand-gold text-xs font-semibold uppercase tracking-wider" x-text="t.testimonials.label">Testimoni</span>
+                </div>
+                <h2 class="font-heading font-bold text-3xl sm:text-4xl mb-4"
+                    :class="darkMode ? 'text-white' : 'text-gray-900'"
+                    x-text="t.testimonials.heading"></h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 md:gap-8">
+                <template x-for="(review, i) in t.testimonials.items" :key="i">
+                    <div class="p-6 rounded-2xl border transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+                         :class="darkMode ? 'bg-brand-card border-gray-800 hover:border-brand-gold/30' : 'bg-white border-gray-200 shadow-sm hover:border-brand-gold/50'">
+                        <!-- Stars -->
+                        <div class="flex gap-1 mb-4">
+                            <template x-for="s in 5" :key="s">
+                                <i class="fas fa-star text-brand-gold text-sm"></i>
+                            </template>
+                        </div>
+                        <!-- Quote -->
+                        <p class="text-sm leading-relaxed mb-6 italic"
+                           :class="darkMode ? 'text-gray-300' : 'text-gray-600'"
+                           x-text="'\"' + review.quote + '\"'"></p>
+                        <!-- Author -->
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-brand-gold/20 flex items-center justify-center">
+                                <span class="font-heading font-bold text-brand-gold text-sm" x-text="review.name.charAt(0)"></span>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-sm" :class="darkMode ? 'text-white' : 'text-gray-900'" x-text="review.name"></p>
+                                <p class="text-xs" :class="darkMode ? 'text-gray-500' : 'text-gray-400'" x-text="review.plan"></p>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- FAQ                                                           -->
+    <!-- ============================================================ -->
+    <section id="faq" class="py-12 sm:py-16 md:py-24 transition-colors duration-500 section-fade"
+             :class="darkMode ? 'bg-brand-darker' : 'bg-gray-50'">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-8 sm:mb-12">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-gold/10 border border-brand-gold/30 mb-4">
+                    <span class="text-brand-gold text-xs font-semibold uppercase tracking-wider" x-text="t.faq.label">FAQ</span>
+                </div>
+                <h2 class="font-heading font-bold text-3xl sm:text-4xl mb-4"
+                    :class="darkMode ? 'text-white' : 'text-gray-900'"
+                    x-text="t.faq.heading"></h2>
+            </div>
+            <div class="space-y-3">
+                <template x-for="(item, i) in t.faq.items" :key="i">
+                    <div class="rounded-2xl border overflow-hidden transition-all"
+                         :class="darkMode ? 'bg-brand-card border-gray-800' : 'bg-white border-gray-200 shadow-sm'"
+                         x-data="{ open: false }">
+                        <button @click="open = !open" class="w-full flex items-center justify-between px-6 py-4 text-left">
+                            <span class="font-semibold text-sm pr-4" :class="darkMode ? 'text-white' : 'text-gray-900'" x-text="item.q"></span>
+                            <i class="fas fa-chevron-down text-brand-gold text-xs transition-transform duration-300" :class="open ? 'rotate-180' : ''"></i>
+                        </button>
+                        <div x-show="open" x-cloak
+                             x-transition:enter="transition ease-out duration-200"
+                             x-transition:enter-start="opacity-0 -translate-y-2"
+                             x-transition:enter-end="opacity-100 translate-y-0"
+                             class="px-6 pb-4">
+                            <p class="text-sm leading-relaxed" :class="darkMode ? 'text-gray-400' : 'text-gray-600'" x-text="item.a"></p>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- CONTACT / CTA (Charitize Newsletter Section)                  -->
+    <!-- ============================================================ -->
+    <section id="contact" class="py-12 sm:py-16 md:py-24 transition-colors duration-500 relative section-fade"
+             :class="darkMode ? 'bg-brand-dark' : 'bg-gray-50'">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Gold CTA Banner -->
+            <div class="rounded-2xl sm:rounded-3xl bg-brand-gold p-6 sm:p-8 md:p-12 lg:p-16 mb-8 sm:mb-12 relative overflow-hidden">
+                <!-- Decorative circles -->
+                <div class="absolute top-0 right-0 w-64 h-64 rounded-full bg-white/10 -translate-y-1/2 translate-x-1/2"></div>
+                <div class="absolute bottom-0 left-0 w-48 h-48 rounded-full bg-white/10 translate-y-1/2 -translate-x-1/2"></div>
+
+                <div class="relative grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <h2 class="font-heading font-bold text-3xl sm:text-4xl text-brand-dark mb-4" x-text="t.contact.heading"></h2>
+                        <p class="text-brand-dark/80 mb-6" x-text="t.contact.subheading"></p>
+                        <!-- Dealer Info -->
+                        <div class="flex items-center gap-4">
+                            <div class="w-16 h-16 rounded-full bg-brand-dark flex items-center justify-center">
+                                <i class="fas fa-user-tie text-brand-gold text-2xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-heading font-bold text-brand-dark text-lg">Zaimi Roslan</h4>
+                                <p class="text-brand-dark/70 text-sm" x-text="t.contact.dealerLabel">Pengedar Sah ONEXOX</p>
+                                <p class="text-brand-dark/70 text-sm">📞 +6019-413 0015</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <!-- Quick Inquiry Form -->
+                        <div class="bg-brand-dark/10 rounded-2xl p-6" x-data="contactForm()">
+                            <div class="space-y-4">
+                                <div>
+                                    <input type="text" x-model="name"
+                                           :placeholder="t.contact.namePlaceholder"
+                                           class="w-full px-4 py-3 rounded-xl bg-white/90 text-brand-dark placeholder-gray-500 border-2 border-transparent focus:border-brand-dark focus:outline-none text-sm">
+                                </div>
+                                <div>
+                                    <input type="tel" x-model="phone"
+                                           :placeholder="t.contact.phonePlaceholder"
+                                           class="w-full px-4 py-3 rounded-xl bg-white/90 text-brand-dark placeholder-gray-500 border-2 border-transparent focus:border-brand-dark focus:outline-none text-sm">
+                                </div>
+                                <div>
+                                    <select x-model="plan"
+                                            class="w-full px-4 py-3 rounded-xl bg-white/90 text-brand-dark border-2 border-transparent focus:border-brand-dark focus:outline-none text-sm">
+                                        <option value="" x-text="t.contact.selectPlan">Pilih Pelan...</option>
+                                        <option value="1X-22">ONE-X Prepaid 1X-22 (RM22)</option>
+                                        <option value="1X-35">ONE-X Prepaid 1X-35 (RM35)</option>
+                                        <option value="1X-48">ONE-X Prepaid 1X-48 (RM48)</option>
+                                        <option value="B33">BLACK B33 (RM33)</option>
+                                        <option value="MYSISWA35">MYSISWA 35 (RM35)</option>
+                                        <option value="B39DB">BLACK B39DB (RM39)</option>
+                                        <option value="B50">BLACK B50 (RM50)</option>
+                                        <option value="B88">BLACK B88 (RM88)</option>
+                                        <option value="B89DB">BLACK B89DB (RM89)</option>
+                                        <option value="ONEfamily">ONEfamily</option>
+                                        <option value="eSIM">eSIM</option>
+                                        <option value="Others" x-text="t.contact.othersOption">Lain-lain</option>
+                                    </select>
+                                </div>
+                                <button @click="sendWhatsApp()"
+                                        class="w-full flex items-center justify-center gap-2 px-6 py-3 bg-brand-dark text-brand-gold rounded-xl font-heading font-bold hover:bg-brand-darker transition-all text-sm">
+                                    <i class="fab fa-whatsapp text-lg"></i>
+                                    <span x-text="t.contact.sendBtn">Hantar via WhatsApp</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Customer Service Info -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 text-center">
+                <div class="p-6 rounded-2xl border transition-colors duration-500"
+                     :class="darkMode ? 'bg-brand-card border-gray-800' : 'bg-white border-gray-200 shadow-sm'">
+                    <div class="w-12 h-12 rounded-xl bg-brand-gold/10 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-phone text-brand-gold text-xl"></i>
+                    </div>
+                    <h4 class="font-heading font-bold mb-2" :class="darkMode ? 'text-white' : 'text-gray-900'" x-text="t.contact.csTitle1">Dalam Negara</h4>
+                    <p class="text-brand-gold font-bold text-xl">12273</p>
+                </div>
+                <div class="p-6 rounded-2xl border transition-colors duration-500"
+                     :class="darkMode ? 'bg-brand-card border-gray-800' : 'bg-white border-gray-200 shadow-sm'">
+                    <div class="w-12 h-12 rounded-xl bg-brand-gold/10 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-globe text-brand-gold text-xl"></i>
+                    </div>
+                    <h4 class="font-heading font-bold mb-2" :class="darkMode ? 'text-white' : 'text-gray-900'" x-text="t.contact.csTitle2">Luar Negara</h4>
+                    <p class="text-brand-gold font-bold text-xl">1300 888 010</p>
+                </div>
+                <div class="p-6 rounded-2xl border transition-colors duration-500"
+                     :class="darkMode ? 'bg-brand-card border-gray-800' : 'bg-white border-gray-200 shadow-sm'">
+                    <div class="w-12 h-12 rounded-xl bg-brand-gold/10 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-headset text-brand-gold text-xl"></i>
+                    </div>
+                    <h4 class="font-heading font-bold mb-2" :class="darkMode ? 'text-white' : 'text-gray-900'" x-text="t.contact.csTitle3">Khidmat Pelanggan</h4>
+                    <p class="text-brand-gold font-bold text-xl">+603-7800 0033</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- FOOTER (Charitize Style: 4-column)                            -->
+    <!-- ============================================================ -->
+    <footer class="pt-10 sm:pt-16 pb-20 sm:pb-8 transition-colors duration-500"
+            :class="darkMode ? 'bg-black text-gray-400' : 'bg-gray-900 text-gray-300'">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 mb-8 sm:mb-12">
+                <!-- Col 1: Logo + Desc -->
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-brand-gold flex items-center justify-center">
+                            <span class="text-brand-dark font-heading font-black text-lg">O</span>
+                        </div>
+                        <span class="font-heading font-bold text-xl text-white">ONE<span class="text-brand-gold">XOX</span></span>
+                    </div>
+                    <p class="text-sm leading-relaxed mb-4" x-text="t.footer.desc"></p>
+                    <p class="text-xs text-gray-500">ONE XOX Sdn Bhd<br>(Co. No. 1072886-D)</p>
+                </div>
+
+                <!-- Col 2: Quick Links -->
+                <div>
+                    <h4 class="font-heading font-bold text-white mb-4" x-text="t.footer.linksTitle">Pautan Pantas</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#hero" class="hover:text-brand-gold transition-colors" x-text="t.nav.home">Utama</a></li>
+                        <li><a href="#about" class="hover:text-brand-gold transition-colors" x-text="t.nav.about">Tentang</a></li>
+                        <li><a href="#features" class="hover:text-brand-gold transition-colors" x-text="t.nav.features">Kelebihan</a></li>
+                        <li><a href="#plans" class="hover:text-brand-gold transition-colors" x-text="t.nav.plans">Pelan</a></li>
+                        <li><a href="#faq" class="hover:text-brand-gold transition-colors" x-text="t.nav.faq">FAQ</a></li>
+                        <li><a href="#contact" class="hover:text-brand-gold transition-colors" x-text="t.nav.contact">Hubungi</a></li>
+                        <li><a href="privacy.html" class="hover:text-brand-gold transition-colors" x-text="t.footer.privacy">Polisi Privasi</a></li>
+                        <li><a href="https://www.corporate.celcomdigi.com/network/checker" target="_blank" class="hover:text-brand-gold transition-colors" x-text="t.footer.coverage">Semak Liputan</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Customer Service -->
+                <div>
+                    <h4 class="font-heading font-bold text-white mb-4" x-text="t.footer.csTitle">Khidmat Pelanggan</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-center gap-2">
+                            <i class="fas fa-phone text-brand-gold text-xs"></i>
+                            <span>12273 <span class="text-gray-600" x-text="'(' + t.contact.csTitle1 + ')'"></span></span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fas fa-globe text-brand-gold text-xs"></i>
+                            <span>1300 888 010</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fas fa-headset text-brand-gold text-xs"></i>
+                            <span>+603-7800 0033</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fab fa-whatsapp text-brand-gold text-xs"></i>
+                            <a href="https://wa.me/60194130015" target="_blank" class="hover:text-brand-gold transition-colors">+6019-413 0015</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Social Media -->
+                <div>
+                    <h4 class="font-heading font-bold text-white mb-4" x-text="t.footer.socialTitle">Media Sosial</h4>
+                    <div class="flex flex-wrap gap-3 mb-6">
+                        <a href="https://www.facebook.com/onexox.my" target="_blank" class="w-10 h-10 rounded-xl bg-gray-800 flex items-center justify-center hover:bg-brand-gold hover:text-brand-dark transition-all">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://instagram.com/onexox_officialhq" target="_blank" class="w-10 h-10 rounded-xl bg-gray-800 flex items-center justify-center hover:bg-brand-gold hover:text-brand-dark transition-all">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://twitter.com/OfficialOnexox" target="_blank" class="w-10 h-10 rounded-xl bg-gray-800 flex items-center justify-center hover:bg-brand-gold hover:text-brand-dark transition-all">
+                            <i class="fab fa-x-twitter"></i>
+                        </a>
+                        <a href="https://t.me/onexoxtelcoplan/" target="_blank" class="w-10 h-10 rounded-xl bg-gray-800 flex items-center justify-center hover:bg-brand-gold hover:text-brand-dark transition-all">
+                            <i class="fab fa-telegram-plane"></i>
+                        </a>
+                        <a href="https://www.youtube.com/channel/UCKQDq3T2aVdj6H9nrWo5inA" target="_blank" class="w-10 h-10 rounded-xl bg-gray-800 flex items-center justify-center hover:bg-brand-gold hover:text-brand-dark transition-all">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                    <!-- Dealer Badge -->
+                    <div class="p-3 rounded-xl border border-gray-800 bg-gray-800/50">
+                        <p class="text-xs text-gray-500 mb-1" x-text="t.footer.dealerLabel">Pengedar Sah</p>
+                        <p class="font-semibold text-sm text-white">Zaimi Roslan</p>
+                        <p class="text-xs text-gray-500">+6019-413 0015</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="border-t border-gray-800 pt-8">
+                <!-- Disclaimer -->
+                <p class="text-xs text-gray-600 text-center mb-4" x-text="t.footer.disclaimer"></p>
+                <!-- CFM -->
+                <div class="flex items-center justify-center gap-2 mb-4">
+                    <a href="https://aduan.cfm.my/" target="_blank" class="text-xs text-gray-500 hover:text-brand-gold transition-colors">
+                        CFM — <span x-text="t.footer.cfm">Salurkan aduan anda</span>
+                    </a>
+                </div>
+                <!-- Copyright -->
+                <p class="text-xs text-gray-600 text-center">
+                    © 2026 ONE XOX Sdn Bhd (Co. No. 1072886-D). 
+                    <span x-text="t.footer.rights">Hakcipta Terpelihara.</span> | 
+                    <a href="privacy.html" class="text-brand-gold hover:underline" x-text="t.footer.privacy">Polisi Privasi</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================================ -->
+    <!-- FLOATING WHATSAPP FAB (hidden on mobile — replaced by CTA bar)-->
+    <!-- ============================================================ -->
+    <a href="https://wa.me/60194130015" target="_blank"
+       class="fixed bottom-6 right-6 z-50 w-16 h-16 bg-green-500 text-white rounded-full hidden sm:flex items-center justify-center shadow-2xl wa-pulse hover:bg-green-600 transition-all hover:scale-110"
+       :title="t.fab.tooltip">
+        <i class="fab fa-whatsapp text-3xl"></i>
+    </a>
+
+    <!-- Back to Top -->
+    <button x-data="{ show: false }"
+            @scroll.window="show = window.scrollY > 500"
+            x-show="show" x-cloak
+            x-transition:enter="transition ease-out duration-300"
+            x-transition:enter-start="opacity-0 translate-y-4"
+            x-transition:enter-end="opacity-100 translate-y-0"
+            @click="window.scrollTo({ top: 0, behavior: 'smooth' })"
+            class="fixed bottom-20 sm:bottom-6 left-6 z-50 w-10 h-10 sm:w-12 sm:h-12 bg-brand-gold text-brand-dark rounded-full flex items-center justify-center shadow-lg hover:bg-brand-gold-light transition-all hover:scale-110">
+        <i class="fas fa-arrow-up text-sm sm:text-base"></i>
+    </button>
+
+    <!-- ============================================================ -->
+    <!-- STICKY MOBILE CTA BAR                                         -->
+    <!-- ============================================================ -->
+    <div class="fixed bottom-0 left-0 right-0 z-50 sm:hidden mobile-cta-bar"
+         x-data="{ visible: false }"
+         @scroll.window="visible = window.scrollY > 300"
+         x-show="visible" x-cloak
+         x-transition:enter="transition ease-out duration-300"
+         x-transition:enter-start="translate-y-full"
+         x-transition:enter-end="translate-y-0"
+         x-transition:leave="transition ease-in duration-200"
+         x-transition:leave-start="translate-y-0"
+         x-transition:leave-end="translate-y-full">
+        <div class="flex gap-2 p-3 border-t"
+             :class="darkMode ? 'bg-brand-dark/95 border-gray-800' : 'bg-white/95 border-gray-200'"
+             style="backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);">
+            <a href="https://wa.me/60194130015" target="_blank"
+               class="flex-1 flex items-center justify-center gap-2 py-3 bg-green-500 text-white rounded-xl font-semibold text-sm hover:bg-green-600 transition-all">
+                <i class="fab fa-whatsapp text-lg"></i>
+                <span>WhatsApp</span>
+            </a>
+            <a href="tel:+60194130015"
+               class="flex-1 flex items-center justify-center gap-2 py-3 bg-brand-gold text-brand-dark rounded-xl font-semibold text-sm hover:bg-brand-gold-light transition-all">
+                <i class="fas fa-phone text-sm"></i>
+                <span x-text="lang === 'ms' ? 'Hubungi' : 'Call'">Hubungi</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- PDPA CONSENT BANNER                                           -->
+    <!-- ============================================================ -->
+    <div x-data="{ show: !localStorage.getItem('pdpa-consent') }"
+         x-show="show" x-cloak
+         x-transition:enter="transition ease-out duration-500"
+         x-transition:enter-start="translate-y-full opacity-0"
+         x-transition:enter-end="translate-y-0 opacity-100"
+         class="fixed bottom-0 left-0 right-0 z-[60] p-3 sm:p-4 pdpa-banner"
+         :class="darkMode ? 'bg-brand-darker/95 border-t border-gray-800' : 'bg-white/95 border-t border-gray-200 shadow-2xl'">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4">
+            <div class="flex items-start gap-3 flex-1 min-w-0">
+                <i class="fas fa-cookie-bite text-brand-gold text-lg mt-0.5 shrink-0"></i>
+                <p class="text-xs sm:text-sm leading-relaxed"
+                   :class="darkMode ? 'text-gray-300' : 'text-gray-600'"
+                   x-text="lang === 'ms' 
+                       ? 'Laman ini menggunakan kuki untuk meningkatkan pengalaman anda. Dengan meneruskan, anda bersetuju dengan Akta Perlindungan Data Peribadi 2010 (PDPA) dan polisi privasi kami.' 
+                       : 'This site uses cookies to enhance your experience. By continuing, you agree to the Personal Data Protection Act 2010 (PDPA) and our privacy policy.'">
+                </p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0 w-full sm:w-auto">
+                <a href="privacy.html" class="text-brand-gold text-xs font-medium hover:underline whitespace-nowrap"
+                   x-text="lang === 'ms' ? 'Polisi Privasi' : 'Privacy Policy'"></a>
+                <button @click="localStorage.setItem('pdpa-consent', 'true'); show = false"
+                        class="flex-1 sm:flex-none px-4 py-2 bg-brand-gold text-brand-dark rounded-lg text-xs sm:text-sm font-semibold hover:bg-brand-gold-light transition-all whitespace-nowrap">
+                    <span x-text="lang === 'ms' ? 'Saya Setuju' : 'I Agree'"></span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- ALPINE.JS APP — Translations + Data                           -->
+    <!-- ============================================================ -->
+    <script>
+        // ---- Contact form component ----
+        function contactForm() {
+            return {
+                name: '',
+                phone: '',
+                plan: '',
+                sendWhatsApp() {
+                    const root = document.querySelector('[x-data]');
+                    const appData = Alpine.$data(root);
+                    const isMs = appData.lang === 'ms';
+                    const planText = this.plan || (isMs ? 'Belum dipilih' : 'Not selected');
+                    const msg = isMs
+                        ? `Assalamualaikum, saya ${this.name || 'pelanggan'} (${this.phone || '-'}). Saya berminat dengan pelan ONEXOX ${planText}. Mohon maklumat lanjut.`
+                        : `Hi, I'm ${this.name || 'a customer'} (${this.phone || '-'}). I'm interested in the ONEXOX ${planText} plan. Please share more info.`;
+                    window.open('https://wa.me/60194130015?text=' + encodeURIComponent(msg), '_blank');
+                }
+            }
+        }
+
+        // ---- Main App ----
+        function app() {
+            // Translation data
+            const translations = {
+                ms: {
+                    meta: {
+                        title: 'ONEXOX — Simkad Pilihan Bijak | Pelan Prepaid & Postpaid Terbaik',
+                        desc: 'Dapatkan pelan ONEXOX Prepaid & Postpaid dengan data besar, panggilan tanpa had dan harga terendah. Pengedar Sah: Zaimi Roslan.',
+                    },
+                    nav: {
+                        home: 'Utama',
+                        about: 'Tentang',
+                        features: 'Kelebihan',
+                        plans: 'Pelan',
+                        faq: 'FAQ',
+                        contact: 'Hubungi',
+                        cta: 'Daftar Sekarang',
+                    },
+                    hero: {
+                        line1: 'INTERNET LAJU,',
+                        line2: 'HARGA JIMAT',
+                        line3: '— Simkad Pilihan Bijak!',
+                        subtitle: 'Pelan Prepaid & Postpaid dengan data besar sehingga 800GB, panggilan tanpa had ke semua rangkaian, dan harga bermula serendah RM22/bulan. Powered by CelcomDigi.',
+                        ctaPlans: 'Lihat Pelan',
+                        ctaWhatsapp: 'WhatsApp Kami',
+                        badge1: 'Patuh Syariah',
+                        unlimitedLabel: 'Panggilan',
+                        unlimitedValue: 'Tanpa Had',
+                    },
+                    banner: {
+                        text: 'Bersama rangkaian CelcomDigi, kami membawa pengalaman internet 5G terbaik untuk anda.',
+                        cta: 'Ketahui Lebih',
+                        countdownLabel: 'tamat dalam:',
+                        days: 'Hari',
+                        hours: 'Jam',
+                        mins: 'Min',
+                        secs: 'Saat',
+                    },
+                    stats: [
+                        { value: '19+', label: 'Tahun Beroperasi' },
+                        { value: '5G', label: 'Rangkaian Sedia' },
+                        { value: '100GB+', label: 'Data Bermula' },
+                        { value: 'RM22', label: 'Harga Bermula' },
+                    ],
+                    about: {
+                        label: 'TENTANG KAMI',
+                        heading: 'Pengendali Rangkaian Mudah Alih Terpercaya Sejak 2005',
+                        desc1: 'ONEXOX adalah anak syarikat kepada XOX Berhad yang telah beroperasi sebagai Pengendali Rangkaian Mudah Alih Maya (MVNO) sejak tahun 2005. Kami menawarkan pelan telekomunikasi yang berpatutan dengan data besar, panggilan tanpa had, dan perkhidmatan berkualiti tinggi melalui rangkaian CelcomDigi.',
+                        missionTitle: 'Misi Kami',
+                        missionDesc: 'Menyediakan pelan telekomunikasi yang berpatutan, fleksibel, dan berkualiti tinggi untuk semua rakyat Malaysia — tanpa kontrak, tanpa pembaziran.',
+                        bullets: [
+                            'Patuh Syariah — Pematuhan penuh terhadap prinsip Syariah',
+                            'Bebas Kontrak — Tukar pelan atau telco pada bila-bila masa',
+                            'Liputan Seluruh Malaysia — Powered by CelcomDigi',
+                            'Sokongan eSIM & VoLTE — Teknologi terkini',
+                        ],
+                        since: 'Sejak 2005',
+                        cta: 'Daftar Sekarang',
+                    },
+                    features: {
+                        label: 'KELEBIHAN',
+                        heading: 'Apa Yang Kami Tawarkan',
+                        subheading: 'Nikmati kelebihan eksklusif dengan setiap pelan ONEXOX — direka khas untuk memenuhi keperluan telekomunikasi anda.',
+                        items: [
+                            { icon: 'fas fa-lock-open', title: 'Bebas Kontrak', desc: 'Semua pelan ONEXOX tidak terikat dengan sebarang kontrak. Anda bebas bertukar ke pelan lain atau ke telco lain pada bila-bila masa.' },
+                            { icon: 'fas fa-recycle', title: 'Tiada Pembaziran (Burnproof)', desc: 'Semua data, minit panggilan dan SMS yang tidak digunakan tidak akan terhapus dan akan dibawa ke hadapan selagi akaun aktif.' },
+                            { icon: 'fas fa-wifi', title: 'Hotspot Tanpa Had', desc: 'Nikmati hotspot tanpa had bilangan peranti. Boleh kongsi internet berkelajuan tinggi dengan keluarga dan rakan.' },
+                            { icon: 'fas fa-bolt', title: 'Internet 5G Laju', desc: 'Tiada sekatan kelajuan! Nikmati internet berkelajuan tinggi 24/7 dengan rangkaian 5G Ready CelcomDigi.' },
+                            { icon: 'fas fa-sim-card', title: 'Sokongan eSIM', desc: 'Aktifasi digital tanpa perlu ke kedai. Simpan pelbagai profil rangkaian dalam satu peranti dengan teknologi eSIM.' },
+                            { icon: 'fas fa-microphone', title: 'Panggilan HD (VoLTE)', desc: 'Kualiti suara jernih dengan HD Voice, setup pantas, dan boleh guna data semasa panggilan berlangsung.' },
+                        ],
+                    },
+                    whyUs: {
+                        label: 'KENAPA KAMI',
+                        heading: 'Kenapa Pilih ONEXOX?',
+                        reasons: [
+                            { title: 'Harga Terendah di Pasaran', desc: 'Pelan bermula serendah RM22/bulan untuk prepaid dan RM33/bulan untuk postpaid — tanpa caj tersembunyi.' },
+                            { title: 'Data Terbesar', desc: 'Nikmati sehingga 800GB data high-speed dengan hotspot penuh — data paling besar dalam kelas harga yang sama.' },
+                            { title: 'Rangkaian Terluas', desc: 'Powered by CelcomDigi — rangkaian terluas di Malaysia dengan 5G Ready untuk kelajuan maksimum.' },
+                            { title: 'Fleksibiliti Penuh', desc: 'Bebas kontrak, data burnproof (tiada pembaziran), hotspot unlimited, dan sokongan eSIM + VoLTE.' },
+                        ],
+                    },
+                    prepaid: {
+                        heading: 'Pelan ONE-X Prepaid',
+                        subheading: 'Data besar, panggilan tanpa had, harga jimat — pelan prepaid terbaik untuk kegunaan harian anda.',
+                        month: 'bln',
+                        popularBadge: 'Popular',
+                        waBtn: 'WhatsApp Kami',
+                        regBtn: 'Daftar Sekarang',
+                        addOn: 'Data Add-On: 20GB — RM15 | Pakej Tempoh Sah tersedia',
+                    },
+                    postpaid: {
+                        heading: 'Pelan ONEXOX BLACK Postpaid',
+                        subheading: 'Pelan postpaid premium dengan data besar, panggilan tanpa had, dan tiada kontrak — nikmati fleksibiliti sepenuhnya.',
+                        sstNote: '*Harga tidak termasuk SST 6%',
+                        month: 'bln',
+                        bestValue: 'Nilai Terbaik',
+                        studentBadge: 'Pelajar',
+                        waBtn: 'WhatsApp Kami',
+                        regBtn: 'Daftar Sekarang',
+                    },
+                    products: {
+                        label: 'PRODUK LAIN',
+                        heading: 'Lagi Produk ONEXOX',
+                        waBtn: 'WhatsApp Kami',
+                        appTitle: 'Muat Turun Aplikasi XOX 5G',
+                        items: [
+                            { icon: 'fas fa-users', title: 'ONEfamily', desc: 'Pelan keluarga ONEXOX — kongsi data bersama ahli keluarga dengan satu akaun. Jimat dan mudah diuruskan.', waMsg: 'Saya berminat dengan pelan ONEfamily. Mohon maklumat lanjut.' },
+                            { icon: 'fas fa-user-graduate', title: 'MYSISWA X', desc: 'Pelan eksklusif untuk pelajar — Explore, Extra, Excite. Data besar dengan harga istimewa untuk pelajar Malaysia.', waMsg: 'Saya berminat dengan pelan MYSISWA X untuk pelajar. Mohon maklumat lanjut.' },
+                            { icon: 'fas fa-sim-card', title: 'ONEXOX eSIM', desc: 'SIM digital dengan aktifasi segera. Tanpa perlu ke kedai, simpan pelbagai profil rangkaian dalam satu peranti.', waMsg: 'Saya berminat dengan ONEXOX eSIM. Mohon maklumat lanjut.' },
+                        ],
+                    },
+                    contact: {
+                        heading: 'Hubungi Kami Sekarang',
+                        subheading: 'Berminat dengan pelan ONEXOX? Hubungi kami melalui WhatsApp untuk pendaftaran pantas dan maklumat lanjut.',
+                        dealerLabel: 'Pengedar Sah ONEXOX',
+                        namePlaceholder: 'Nama Anda',
+                        phonePlaceholder: 'No. Telefon Anda',
+                        selectPlan: 'Pilih Pelan yang Diminati...',
+                        othersOption: 'Lain-lain',
+                        sendBtn: 'Hantar via WhatsApp',
+                        csTitle1: 'Dalam Negara',
+                        csTitle2: 'Luar Negara',
+                        csTitle3: 'Khidmat Pelanggan',
+                    },
+                    compare: {
+                        label: 'PERBANDINGAN',
+                        heading: 'Prepaid vs Postpaid',
+                        feature: 'Ciri',
+                        rows: [
+                            { feature: 'Harga Bermula', prepaid: 'RM22/bln', postpaid: 'RM33/bln*' },
+                            { feature: 'Data Bermula', prepaid: '100GB', postpaid: '130GB' },
+                            { feature: 'Data Maksimum', prepaid: '250GB', postpaid: '600GB' },
+                            { feature: 'Panggilan', prepaid: 'Tanpa Had', postpaid: 'Tanpa Had' },
+                            { feature: 'Hotspot', prepaid: '✅ Ya', postpaid: '✅ Ya (Penuh)' },
+                            { feature: 'Kontrak', prepaid: '❌ Tiada', postpaid: '❌ Tiada' },
+                            { feature: 'Burnproof', prepaid: '❌ Tiada', postpaid: '✅ Ya' },
+                            { feature: 'Roaming Data', prepaid: '❌ Tiada', postpaid: '✅ B89DB sahaja' },
+                            { feature: 'Bayaran', prepaid: 'Prabayar (Top-up)', postpaid: 'Bil Bulanan' },
+                        ],
+                    },
+                    testimonials: {
+                        label: 'TESTIMONI',
+                        heading: 'Apa Kata Pengguna Kami',
+                        items: [
+                            { name: 'Ahmad Firdaus', plan: 'ONE-X 1X-35', quote: 'Data 100GB memang banyak dan laju! Dulu pakai telco lain, bulan-bulan habis data awal. Sekarang dengan ONEXOX, sampai akhir bulan pun masih ada.' },
+                            { name: 'Siti Nurhaliza', plan: 'BLACK B50', quote: 'Saya suka sebab tiada kontrak. Bila-bila masa boleh tukar pelan. Data burnproof pun best — tak rugi langsung!' },
+                            { name: 'Raj Kumar', plan: 'BLACK B39DB', quote: 'Hotspot full quota sangat berbaloi. Saya guna untuk kerja dari rumah, kongsi dengan isteri. Stabil dan laju 24/7.' },
+                        ],
+                    },
+                    faq: {
+                        label: 'SOALAN LAZIM',
+                        heading: 'Soalan Lazim (FAQ)',
+                        items: [
+                            { q: 'Apakah ONEXOX?', a: 'ONEXOX adalah jenama di bawah XOX Berhad — sebuah Pengendali Rangkaian Mudah Alih Maya (MVNO) yang beroperasi sejak 2005. Kami menggunakan rangkaian CelcomDigi untuk memberikan liputan seluruh Malaysia termasuk 5G.' },
+                            { q: 'Adakah ONEXOX ada kontrak?', a: 'Tidak! Semua pelan ONEXOX — prepaid dan postpaid — adalah bebas kontrak. Anda boleh tukar pelan atau berhenti pada bila-bila masa tanpa penalti.' },
+                            { q: 'Apa itu Burnproof?', a: 'Burnproof bermaksud data, minit panggilan, dan SMS yang tidak digunakan tidak akan hangus. Ia akan dibawa ke depan (carry forward) selagi akaun anda aktif. Ciri ini tersedia pada pelan postpaid BLACK.' },
+                            { q: 'Bolehkah saya guna eSIM?', a: 'Ya! ONEXOX menyokong eSIM. Anda boleh aktifkan secara digital tanpa perlu SIM fizikal. Sesuai untuk peranti dual-SIM.' },
+                            { q: 'Bagaimana nak daftar?', a: 'Senang sahaja! Hubungi kami melalui WhatsApp di +6019-413 0015 atau daftar terus di store.onexoxplan.com. Proses pantas dan mudah.' },
+                            { q: 'Apakah rangkaian yang digunakan?', a: 'ONEXOX menggunakan rangkaian CelcomDigi — rangkaian terluas di Malaysia dengan liputan 4G dan 5G Ready.' },
+                        ],
+                    },
+                    footer: {
+                        desc: 'ONEXOX menawarkan pelan Prepaid dan Postpaid dengan kuota data besar, panggilan tanpa had, serta harga yang murah dan menjimatkan.',
+                        linksTitle: 'Pautan Pantas',
+                        csTitle: 'Khidmat Pelanggan',
+                        socialTitle: 'Media Sosial',
+                        dealerLabel: 'Pengedar Sah',
+                        privacy: 'Polisi Privasi',
+                        coverage: 'Semak Liputan',
+                        disclaimer: 'Ini bukan laman web rasmi ONEXOX. Laman web ini adalah inisiatif Pengedar Sah ONEXOX untuk mempromosikan produk simkad ONEXOX secara online. Untuk maklumat rasmi, sila layari onexox.my.',
+                        cfm: 'Salurkan aduan anda kepada Forum Pengguna Malaysia (CFM)',
+                        rights: 'Hakcipta Terpelihara.',
+                    },
+                    fab: {
+                        tooltip: 'Hubungi kami melalui WhatsApp',
+                    },
+                },
+                en: {
+                    meta: {
+                        title: 'ONEXOX — Your Smart SIM Choice | Best Prepaid & Postpaid Plans',
+                        desc: 'Get ONEXOX Prepaid & Postpaid plans with massive data, unlimited calls, and the lowest prices. Authorised Dealer: Zaimi Roslan.',
+                    },
+                    nav: {
+                        home: 'Home',
+                        about: 'About',
+                        features: 'Features',
+                        plans: 'Plans',
+                        faq: 'FAQ',
+                        contact: 'Contact',
+                        cta: 'Register Now',
+                    },
+                    hero: {
+                        line1: 'FAST INTERNET,',
+                        line2: 'SMART SAVINGS',
+                        line3: '— Your Best SIM Choice!',
+                        subtitle: 'Prepaid & Postpaid plans with up to 800GB data, unlimited calls to all networks, and prices starting from just RM22/month. Powered by CelcomDigi.',
+                        ctaPlans: 'View Plans',
+                        ctaWhatsapp: 'WhatsApp Us',
+                        badge1: 'Shariah Compliant',
+                        unlimitedLabel: 'Calls',
+                        unlimitedValue: 'Unlimited',
+                    },
+                    banner: {
+                        text: 'Together with the CelcomDigi network, we bring you the best 5G internet experience.',
+                        cta: 'Learn More',
+                        countdownLabel: 'ends in:',
+                        days: 'Days',
+                        hours: 'Hrs',
+                        mins: 'Min',
+                        secs: 'Sec',
+                    },
+                    stats: [
+                        { value: '19+', label: 'Years of Operation' },
+                        { value: '5G', label: 'Network Ready' },
+                        { value: '100GB+', label: 'Data Starting From' },
+                        { value: 'RM22', label: 'Starting Price' },
+                    ],
+                    about: {
+                        label: 'ABOUT US',
+                        heading: 'Trusted Mobile Network Operator Since 2005',
+                        desc1: 'ONEXOX is a subsidiary of XOX Berhad that has been operating as a Mobile Virtual Network Operator (MVNO) since 2005. We offer affordable telecommunication plans with massive data, unlimited calls, and high-quality service through the CelcomDigi network.',
+                        missionTitle: 'Our Mission',
+                        missionDesc: 'To provide affordable, flexible, and high-quality telecommunication plans for all Malaysians — no contract, no wastage.',
+                        bullets: [
+                            'Shariah Compliant — Full compliance with Shariah principles',
+                            'No Contract — Switch plans or telco anytime',
+                            'Nationwide Coverage — Powered by CelcomDigi',
+                            'eSIM & VoLTE Support — Latest technology',
+                        ],
+                        since: 'Since 2005',
+                        cta: 'Register Now',
+                    },
+                    features: {
+                        label: 'FEATURES',
+                        heading: 'What We Offer',
+                        subheading: 'Enjoy exclusive advantages with every ONEXOX plan — designed to meet all your telecommunication needs.',
+                        items: [
+                            { icon: 'fas fa-lock-open', title: 'No Contract', desc: 'All ONEXOX plans are contract-free. You are free to switch to another plan or telco at any time.' },
+                            { icon: 'fas fa-recycle', title: 'Burnproof Data', desc: 'All unused data, call minutes, and SMS will not expire and carry forward as long as your account is active.' },
+                            { icon: 'fas fa-wifi', title: 'Unlimited Hotspot', desc: 'Enjoy unlimited hotspot with no device limit. Share high-speed internet with family and friends.' },
+                            { icon: 'fas fa-bolt', title: '5G High-Speed Internet', desc: 'No speed throttling! Enjoy high-speed internet 24/7 with the 5G Ready CelcomDigi network.' },
+                            { icon: 'fas fa-sim-card', title: 'eSIM Support', desc: 'Digital activation without visiting a store. Store multiple network profiles on a single device with eSIM technology.' },
+                            { icon: 'fas fa-microphone', title: 'HD Calls (VoLTE)', desc: 'Crystal-clear voice quality with HD Voice, faster call setup, and use data during calls.' },
+                        ],
+                    },
+                    whyUs: {
+                        label: 'WHY US',
+                        heading: 'Why Choose ONEXOX?',
+                        reasons: [
+                            { title: 'Lowest Prices in the Market', desc: 'Plans starting from just RM22/month for prepaid and RM33/month for postpaid — no hidden charges.' },
+                            { title: 'Biggest Data Packages', desc: 'Enjoy up to 800GB high-speed data with full hotspot — the biggest data in the same price class.' },
+                            { title: 'Widest Network Coverage', desc: 'Powered by CelcomDigi — the widest network in Malaysia with 5G Ready for maximum speed.' },
+                            { title: 'Full Flexibility', desc: 'No contract, burnproof data (no wastage), unlimited hotspot, plus eSIM & VoLTE support.' },
+                        ],
+                    },
+                    prepaid: {
+                        heading: 'ONE-X Prepaid Plans',
+                        subheading: 'Massive data, unlimited calls, affordable prices — the best prepaid plans for your daily needs.',
+                        month: 'mth',
+                        popularBadge: 'Popular',
+                        waBtn: 'WhatsApp Us',
+                        regBtn: 'Register Now',
+                        addOn: 'Data Add-On: 20GB — RM15 | Validity period packages available',
+                    },
+                    postpaid: {
+                        heading: 'ONEXOX BLACK Postpaid Plans',
+                        subheading: 'Premium postpaid plans with massive data, unlimited calls, and no contract — enjoy full flexibility.',
+                        sstNote: '*Prices exclude 6% SST',
+                        month: 'mth',
+                        bestValue: 'Best Value',
+                        studentBadge: 'Student',
+                        waBtn: 'WhatsApp Us',
+                        regBtn: 'Register Now',
+                    },
+                    products: {
+                        label: 'MORE PRODUCTS',
+                        heading: 'More ONEXOX Products',
+                        waBtn: 'WhatsApp Us',
+                        appTitle: 'Download XOX 5G App',
+                        items: [
+                            { icon: 'fas fa-users', title: 'ONEfamily', desc: 'ONEXOX family plan — share data with family members under one account. Affordable and easy to manage.', waMsg: "I'm interested in the ONEfamily plan. Please share more info." },
+                            { icon: 'fas fa-user-graduate', title: 'MYSISWA X', desc: 'Exclusive plans for students — Explore, Extra, Excite. Massive data at special prices for Malaysian students.', waMsg: "I'm interested in the MYSISWA X student plan. Please share more info." },
+                            { icon: 'fas fa-sim-card', title: 'ONEXOX eSIM', desc: 'Digital SIM with instant activation. No need to visit a store, store multiple network profiles on a single device.', waMsg: "I'm interested in the ONEXOX eSIM. Please share more info." },
+                        ],
+                    },
+                    compare: {
+                        label: 'COMPARISON',
+                        heading: 'Prepaid vs Postpaid',
+                        feature: 'Feature',
+                        rows: [
+                            { feature: 'Starting Price', prepaid: 'RM22/mth', postpaid: 'RM33/mth*' },
+                            { feature: 'Starting Data', prepaid: '100GB', postpaid: '130GB' },
+                            { feature: 'Max Data', prepaid: '250GB', postpaid: '600GB' },
+                            { feature: 'Calls', prepaid: 'Unlimited', postpaid: 'Unlimited' },
+                            { feature: 'Hotspot', prepaid: '✅ Yes', postpaid: '✅ Yes (Full)' },
+                            { feature: 'Contract', prepaid: '❌ None', postpaid: '❌ None' },
+                            { feature: 'Burnproof', prepaid: '❌ No', postpaid: '✅ Yes' },
+                            { feature: 'Roaming Data', prepaid: '❌ No', postpaid: '✅ B89DB only' },
+                            { feature: 'Payment', prepaid: 'Prepaid (Top-up)', postpaid: 'Monthly Bill' },
+                        ],
+                    },
+                    testimonials: {
+                        label: 'TESTIMONIALS',
+                        heading: 'What Our Users Say',
+                        items: [
+                            { name: 'Ahmad Firdaus', plan: 'ONE-X 1X-35', quote: '100GB data is really plenty and fast! I used to run out of data early with other telcos. Now with ONEXOX, I still have data left at month end.' },
+                            { name: 'Siti Nurhaliza', plan: 'BLACK B50', quote: 'I love that there is no contract. I can switch plans anytime. Burnproof data is also great — no wastage at all!' },
+                            { name: 'Raj Kumar', plan: 'BLACK B39DB', quote: 'Full quota hotspot is really worth it. I use it for working from home, sharing with my wife. Stable and fast 24/7.' },
+                        ],
+                    },
+                    faq: {
+                        label: 'FAQ',
+                        heading: 'Frequently Asked Questions',
+                        items: [
+                            { q: 'What is ONEXOX?', a: 'ONEXOX is a brand under XOX Berhad — a Mobile Virtual Network Operator (MVNO) operating since 2005. We use the CelcomDigi network for nationwide coverage including 5G.' },
+                            { q: 'Does ONEXOX have contracts?', a: 'No! All ONEXOX plans — prepaid and postpaid — are contract-free. You can switch plans or stop anytime without penalty.' },
+                            { q: 'What is Burnproof?', a: 'Burnproof means unused data, call minutes, and SMS will not expire. They carry forward as long as your account is active. This feature is available on BLACK postpaid plans.' },
+                            { q: 'Can I use eSIM?', a: 'Yes! ONEXOX supports eSIM. You can activate digitally without needing a physical SIM card. Perfect for dual-SIM devices.' },
+                            { q: 'How do I register?', a: 'Easy! Contact us via WhatsApp at +6019-413 0015 or register directly at store.onexoxplan.com. Quick and hassle-free process.' },
+                            { q: 'Which network does ONEXOX use?', a: 'ONEXOX uses the CelcomDigi network — the widest network in Malaysia with 4G and 5G Ready coverage.' },
+                        ],
+                    },
+                    contact: {
+                        heading: 'Contact Us Now',
+                        subheading: "Interested in ONEXOX plans? Contact us via WhatsApp for quick registration and more information.",
+                        dealerLabel: 'Authorised ONEXOX Dealer',
+                        namePlaceholder: 'Your Name',
+                        phonePlaceholder: 'Your Phone Number',
+                        selectPlan: 'Select Plan of Interest...',
+                        othersOption: 'Others',
+                        sendBtn: 'Send via WhatsApp',
+                        csTitle1: 'Domestic',
+                        csTitle2: 'International',
+                        csTitle3: 'Customer Service',
+                    },
+                    footer: {
+                        desc: 'ONEXOX offers Prepaid and Postpaid plans with massive data quotas, unlimited calls, and affordable prices.',
+                        linksTitle: 'Quick Links',
+                        csTitle: 'Customer Service',
+                        socialTitle: 'Social Media',
+                        dealerLabel: 'Authorised Dealer',
+                        privacy: 'Privacy Policy',
+                        coverage: 'Check Coverage',
+                        disclaimer: 'This is not an official ONEXOX website. This website is an initiative of an Authorised ONEXOX Dealer to promote ONEXOX SIM card products online. For official information, please visit onexox.my.',
+                        cfm: 'Submit your complaint to the Communications & Multimedia Consumer Forum (CFM)',
+                        rights: 'All Rights Reserved.',
+                    },
+                    fab: {
+                        tooltip: 'Contact us via WhatsApp',
+                    },
+                },
+            };
+
+            return {
+                darkMode: localStorage.getItem('darkMode') !== null ? JSON.parse(localStorage.getItem('darkMode')) : true,
+                lang: localStorage.getItem('lang') || 'ms',
+
+                get t() {
+                    return translations[this.lang];
+                },
+
+                toggleDark() {
+                    this.darkMode = !this.darkMode;
+                    localStorage.setItem('darkMode', this.darkMode);
+                },
+
+                toggleLang() {
+                    this.lang = this.lang === 'ms' ? 'en' : 'ms';
+                    localStorage.setItem('lang', this.lang);
+                    document.documentElement.lang = this.lang === 'ms' ? 'ms' : 'en';
+                },
+
+                get prepaidPlans() {
+                    const isMs = this.lang === 'ms';
+                    return [
+                        {
+                            name: '1X-22',
+                            price: '22',
+                            data: '100GB',
+                            dataDesc: isMs ? 'Data High-speed' : 'High-speed Data',
+                            popular: false,
+                            doubleData: false,
+                            features: isMs ? [
+                                '100GB Data High-speed',
+                                'Hotspot (Kongsi Kuota High-speed)',
+                                'Panggilan Tanpa Had ke Semua Rangkaian',
+                                'SMS — Bayar Bila Guna',
+                            ] : [
+                                '100GB High-speed Data',
+                                'Hotspot (Share High-speed Quota)',
+                                'Unlimited Calls to All Networks',
+                                'SMS — Pay Per Use',
+                            ],
+                            waMsg: isMs ? 'Saya berminat dengan pelan ONE-X Prepaid 1X-22 (RM22/bulan). Mohon maklumat lanjut.' : "I'm interested in the ONE-X Prepaid 1X-22 plan (RM22/month). Please share more info.",
+                        },
+                        {
+                            name: '1X-35',
+                            price: '35',
+                            data: '100GB',
+                            dataDesc: isMs ? 'Data High-speed' : 'High-speed Data',
+                            popular: true,
+                            doubleData: true,
+                            features: isMs ? [
+                                '100GB Data High-speed',
+                                '100GB Hotspot (Kongsi Kuota High-speed)',
+                                'Panggilan Tanpa Had ke Semua Rangkaian',
+                                'SMS — Bayar Bila Guna',
+                                '🔥 Double Data bulan pertama (Sehingga 31 Mac 2026)',
+                            ] : [
+                                '100GB High-speed Data',
+                                '100GB Hotspot (Share High-speed Quota)',
+                                'Unlimited Calls to All Networks',
+                                'SMS — Pay Per Use',
+                                '🔥 Double Data first month (Until 31 Mar 2026)',
+                            ],
+                            waMsg: isMs ? 'Saya berminat dengan pelan ONE-X Prepaid 1X-35 (RM35/bulan). Mohon maklumat lanjut.' : "I'm interested in the ONE-X Prepaid 1X-35 plan (RM35/month). Please share more info.",
+                        },
+                        {
+                            name: '1X-48',
+                            price: '48',
+                            data: '250GB',
+                            dataDesc: isMs ? '50GB HS + 200GB @10Mbps' : '50GB HS + 200GB @10Mbps',
+                            popular: false,
+                            doubleData: true,
+                            features: isMs ? [
+                                '50GB Data High-speed + 200GB Data @10Mbps',
+                                '50GB Hotspot (Kongsi Kuota High-speed)',
+                                'Panggilan Tanpa Had ke Semua Rangkaian',
+                                'SMS — Bayar Bila Guna',
+                                '🔥 Double Data bulan pertama (Sehingga 31 Mac 2026)',
+                            ] : [
+                                '50GB High-speed Data + 200GB @10Mbps',
+                                '50GB Hotspot (Share High-speed Quota)',
+                                'Unlimited Calls to All Networks',
+                                'SMS — Pay Per Use',
+                                '🔥 Double Data first month (Until 31 Mar 2026)',
+                            ],
+                            waMsg: isMs ? 'Saya berminat dengan pelan ONE-X Prepaid 1X-48 (RM48/bulan). Mohon maklumat lanjut.' : "I'm interested in the ONE-X Prepaid 1X-48 plan (RM48/month). Please share more info.",
+                        },
+                    ];
+                },
+
+                get postpaidPlans() {
+                    const isMs = this.lang === 'ms';
+                    return [
+                        {
+                            name: 'BLACK B33',
+                            price: '33',
+                            data: '130GB',
+                            dataDesc: isMs ? '100GB + 30GB Bonus (Masa Terhad)' : '100GB + 30GB Bonus (Limited Time)',
+                            popular: false,
+                            student: false,
+                            features: isMs ? [
+                                '100GB Data High-speed + 30GB Ekstra',
+                                'Hotspot (Kongsi Kuota High-speed)',
+                                'Panggilan Tanpa Had ke Semua Rangkaian',
+                                'SMS — Bayar Bila Guna',
+                                'Bebas Kontrak & Burnproof',
+                            ] : [
+                                '100GB High-speed Data + 30GB Extra',
+                                'Hotspot (Share High-speed Quota)',
+                                'Unlimited Calls to All Networks',
+                                'SMS — Pay Per Use',
+                                'No Contract & Burnproof',
+                            ],
+                            waMsg: isMs ? 'Saya berminat dengan pelan ONEXOX BLACK B33 (RM33/bulan). Mohon maklumat lanjut.' : "I'm interested in the ONEXOX BLACK B33 plan (RM33/month). Please share more info.",
+                        },
+                        {
+                            name: 'MYSISWA 35',
+                            price: '35',
+                            data: '130GB',
+                            dataDesc: isMs ? '100GB + 30GB Ekstra (Masa Terhad)' : '100GB + 30GB Extra (Limited Time)',
+                            popular: false,
+                            student: true,
+                            features: isMs ? [
+                                '100GB Data High-speed + 30GB Ekstra',
+                                '130GB Hotspot (Kongsi Kuota High-speed)',
+                                'Panggilan Tanpa Had ke Semua Rangkaian',
+                                'SMS — Bayar Bila Guna',
+                                'Khas untuk Pelajar',
+                            ] : [
+                                '100GB High-speed Data + 30GB Extra',
+                                '130GB Hotspot (Share High-speed Quota)',
+                                'Unlimited Calls to All Networks',
+                                'SMS — Pay Per Use',
+                                'Exclusive for Students',
+                            ],
+                            waMsg: isMs ? 'Saya berminat dengan pelan MYSISWA 35 (RM35/bulan). Mohon maklumat lanjut.' : "I'm interested in the MYSISWA 35 student plan (RM35/month). Please share more info.",
+                        },
+                        {
+                            name: 'BLACK B39DB',
+                            price: '39',
+                            data: '150GB',
+                            dataDesc: isMs ? 'Data High-speed' : 'High-speed Data',
+                            popular: false,
+                            student: false,
+                            features: isMs ? [
+                                '150GB Data High-speed',
+                                '150GB Hotspot (Kongsi Kuota High-speed)',
+                                'Panggilan Tanpa Had ke Semua Rangkaian',
+                                '100 SMS',
+                                'Bebas Kontrak & Burnproof',
+                            ] : [
+                                '150GB High-speed Data',
+                                '150GB Hotspot (Share High-speed Quota)',
+                                'Unlimited Calls to All Networks',
+                                '100 SMS',
+                                'No Contract & Burnproof',
+                            ],
+                            waMsg: isMs ? 'Saya berminat dengan pelan ONEXOX BLACK B39DB (RM39/bulan). Mohon maklumat lanjut.' : "I'm interested in the ONEXOX BLACK B39DB plan (RM39/month). Please share more info.",
+                        },
+                        {
+                            name: 'BLACK B50',
+                            price: '50',
+                            data: '150GB',
+                            dataDesc: isMs ? 'Data High-speed' : 'High-speed Data',
+                            popular: true,
+                            student: false,
+                            features: isMs ? [
+                                '150GB Data High-speed',
+                                '150GB Hotspot (Kongsi Kuota High-speed)',
+                                'Panggilan Tanpa Had ke Semua Rangkaian',
+                                '100 SMS',
+                                'Bebas Kontrak & Burnproof',
+                            ] : [
+                                '150GB High-speed Data',
+                                '150GB Hotspot (Share High-speed Quota)',
+                                'Unlimited Calls to All Networks',
+                                '100 SMS',
+                                'No Contract & Burnproof',
+                            ],
+                            waMsg: isMs ? 'Saya berminat dengan pelan ONEXOX BLACK B50 (RM50/bulan). Mohon maklumat lanjut.' : "I'm interested in the ONEXOX BLACK B50 plan (RM50/month). Please share more info.",
+                        },
+                        {
+                            name: 'BLACK B88',
+                            price: '88',
+                            data: '400GB',
+                            dataDesc: isMs ? 'Data High-speed' : 'High-speed Data',
+                            popular: false,
+                            student: false,
+                            features: isMs ? [
+                                '400GB Data High-speed',
+                                '400GB Hotspot (Kongsi Kuota High-speed)',
+                                'Panggilan Tanpa Had ke Semua Rangkaian',
+                                '200 SMS',
+                                'Bebas Kontrak & Burnproof',
+                            ] : [
+                                '400GB High-speed Data',
+                                '400GB Hotspot (Share High-speed Quota)',
+                                'Unlimited Calls to All Networks',
+                                '200 SMS',
+                                'No Contract & Burnproof',
+                            ],
+                            waMsg: isMs ? 'Saya berminat dengan pelan ONEXOX BLACK B88 (RM88/bulan). Mohon maklumat lanjut.' : "I'm interested in the ONEXOX BLACK B88 plan (RM88/month). Please share more info.",
+                        },
+                        {
+                            name: 'BLACK B89DB',
+                            price: '89',
+                            data: '600GB',
+                            dataDesc: isMs ? '600GB HS + 18GB Roaming' : '600GB HS + 18GB Roaming',
+                            popular: false,
+                            student: false,
+                            features: isMs ? [
+                                '600GB Data High-speed + 18GB Roaming',
+                                '600GB Hotspot (Kongsi Kuota High-speed)',
+                                'Panggilan Tanpa Had ke Semua Rangkaian',
+                                '200 SMS',
+                                'Bebas Kontrak & Burnproof',
+                            ] : [
+                                '600GB High-speed Data + 18GB Roaming',
+                                '600GB Hotspot (Share High-speed Quota)',
+                                'Unlimited Calls to All Networks',
+                                '200 SMS',
+                                'No Contract & Burnproof',
+                            ],
+                            waMsg: isMs ? 'Saya berminat dengan pelan ONEXOX BLACK B89DB (RM89/bulan). Mohon maklumat lanjut.' : "I'm interested in the ONEXOX BLACK B89DB plan (RM89/month). Please share more info.",
+                        },
+                    ];
+                },
+            }
+        }
+
+        // ---- Countdown Timer Component ----
+        function countdown() {
+            return {
+                days: '00', hours: '00', minutes: '00', seconds: '00',
+                init() {
+                    this.update();
+                    setInterval(() => this.update(), 1000);
+                },
+                update() {
+                    const end = new Date('2026-03-31T23:59:59+08:00').getTime();
+                    const now = Date.now();
+                    const diff = Math.max(0, end - now);
+                    this.days = String(Math.floor(diff / 86400000)).padStart(2, '0');
+                    this.hours = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+                    this.minutes = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+                    this.seconds = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+                }
+            }
+        }
+
+        // ---- Animated Stats Counter Component ----
+        function animatedStats() {
+            return {
+                items: [],
+                init() {
+                    // Access parent app() data after Alpine scope is ready
+                    const root = document.querySelector('[x-data]');
+                    const appData = Alpine.$data(root);
+                    const stats = appData.t.stats;
+                    this.items = stats.map(s => ({ ...s, display: s.value, target: s.value }));
+                },
+                startCounting() {
+                    this.items.forEach((item, idx) => {
+                        const raw = item.target;
+                        const numMatch = raw.match(/(\d+)/);
+                        if (!numMatch) { item.display = raw; return; }
+                        const targetNum = parseInt(numMatch[1]);
+                        const prefix = raw.substring(0, numMatch.index);
+                        const suffix = raw.substring(numMatch.index + numMatch[1].length);
+                        let current = 0;
+                        const duration = 1500;
+                        const steps = 40;
+                        const increment = targetNum / steps;
+                        const interval = duration / steps;
+                        const timer = setInterval(() => {
+                            current += increment;
+                            if (current >= targetNum) {
+                                current = targetNum;
+                                clearInterval(timer);
+                            }
+                            this.items[idx].display = prefix + Math.floor(current) + suffix;
+                        }, interval);
+                    });
+                }
+            }
+        }
+
+        // ---- Scroll Spy Component ----
+        function scrollSpy() {
+            return {
+                active: 'hero',
+                init() {
+                    const sections = ['hero', 'about', 'features', 'plans', 'faq', 'contact'];
+                    const onScroll = () => {
+                        const scrollY = window.scrollY + 120;
+                        for (let i = sections.length - 1; i >= 0; i--) {
+                            const el = document.getElementById(sections[i]);
+                            if (el && el.offsetTop <= scrollY) {
+                                this.active = sections[i];
+                                return;
+                            }
+                        }
+                        this.active = 'hero';
+                    };
+                    window.addEventListener('scroll', onScroll, { passive: true });
+                    onScroll();
+                }
+            }
+        }
+
+        // ---- Scroll Progress Bar ----
+        (function() {
+            const bar = document.getElementById('scroll-progress');
+            if (bar) {
+                window.addEventListener('scroll', () => {
+                    const winH = document.documentElement.scrollHeight - window.innerHeight;
+                    const pct = winH > 0 ? (window.scrollY / winH) * 100 : 0;
+                    bar.style.width = pct + '%';
+                }, { passive: true });
+            }
+        })();
+
+        // ---- Scroll Animation Observer ----
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.section-fade').forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+
+</body>
+</html>
